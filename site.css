@@ -173,9 +173,11 @@ footer a{display:inline-block;padding:9px 0}
   .brand{font-size:clamp(14px,4.4vw,17px)}.brand img{width:46px}
   .top .btn{min-height:44px;padding:8px 0;width:88px}
   .brand{margin-right:0;padding-right:150px;flex:1}.top .btn{position:absolute;right:var(--side)}
-  .sign .in{grid-template-columns:1fr;gap:16px}
-  .next{text-align:left;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 14px}
-  .next strong{font-size:44px;margin:0}
+  /* Phones: only the date shows above the prayer times */
+  .sign{padding-block:14px}.sign .in{display:block;text-align:center}
+  .sign .ar,.sign .next{display:none}
+  .sign .date{margin:0;color:var(--ink);font-weight:600;line-height:1.45}
+  .date .sep{display:none}.date .hij{display:block;font-weight:400;color:var(--soft)}
   /* the name is already in the header, so the times can sit higher */
   .sign h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   /* WhatsApp sits in the header here, where it can't cover a prayer time */

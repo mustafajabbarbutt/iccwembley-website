@@ -207,7 +207,7 @@ function render(now) {
   const today = entry(now), tom = plus(now, 1), tomorrow = entry(tom);
   $('missing').hidden = !!today;
   $('yr').textContent = now.getFullYear();
-  $('date').textContent = now.toLocaleDateString('en-GB', {weekday:'long', day:'numeric', month:'long', year:'numeric'}) + (today ? ' · ' + today.hijri : '');
+  $('date').innerHTML = now.toLocaleDateString('en-GB', {weekday:'long', day:'numeric', month:'long', year:'numeric'}) + (today ? `<span class="sep"> · </span><span class="hij">${today.hijri}</span>` : '');
 
   let lit = PRAYERS.findIndex(([k]) => today && Math.max(...times(today[k + 'Jamaat'])) > mins);
   if (lit < 0) lit = 0;
