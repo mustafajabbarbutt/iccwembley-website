@@ -1,11 +1,16 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="ICC Wembley Programs & Events - Islamic lectures, youth activities, and community gatherings">
-<title>Events & Programs — ICC Wembley</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Nunito+Sans:wght@300;400;600;700&family=Amiri:wght@400;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Events and programmes | ICC Wembley</title>
+<meta name="description" content="Weekly programmes and events at Islamic Cultural Centre Wembley: lectures, youth activities, health and learning.">
+<meta name="theme-color" content="#14357a">
+<link rel="icon" href="images/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;600;700&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
 
 <!-- ============================================================
      EVENTS LIST — EDIT THIS SECTION TO ADD / REMOVE EVENTS
@@ -100,677 +105,48 @@ const eventsData = [
 ];
 </script>
 <!-- ================= END OF EVENTS LIST ================= -->
-
-<style>
-  :root {
-    --red: #8B1A1A;
-    --red-dark: #6B1010;
-    --gold: #C9973A;
-    --gold-light: #E8B84B;
-    --cream: #FDF8F0;
-    --white: #ffffff;
-    --text: #2C1810;
-    --text-light: #6B5B4E;
-    --bottom-nav-h: 70px;
-    --top-header-h: 80px;
-    --transition: 0.3s cubic-bezier(0.4,0,0.2,1);
-  }
-
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-
-  html {
-    scroll-behavior: smooth;
-    scroll-padding-top: var(--top-header-h);
-  }
-
-  body {
-    font-family: 'Nunito Sans', sans-serif;
-    background: var(--cream);
-    color: var(--text);
-    overflow-x: hidden;
-    padding-top: var(--top-header-h);
-    padding-bottom: calc(var(--bottom-nav-h) + 42px);
-    -webkit-overflow-scrolling: touch;
-  }
-
-  @media (min-width: 900px) {
-    html { scroll-padding-top: 182px; }
-    body {
-      padding-top: 182px; /* 80px header + 42px ticker + 60px nav */
-      padding-bottom: 20px;
-    }
-  }
-
-  /* ── TOP HEADER ── */
-  .top-header {
-    position: fixed;
-    top: 0; left: 0; right: 0;
-    height: var(--top-header-h);
-    background: linear-gradient(135deg, var(--red-dark) 0%, var(--red) 100%);
-    z-index: 100;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-    padding: 4px 20px;
-    box-shadow: 0 2px 16px rgba(0,0,0,0.15);
-    border-bottom: 3px solid var(--gold);
-    transform: translateY(0);
-    transition: transform 0.5s cubic-bezier(0.4, 0.0, 0.2, 1);
-    will-change: transform;
-    opacity: 0;
-    animation: fadeInHeader 0.6s ease-out forwards;
-  }
-
-  @keyframes fadeInHeader {
-    from { opacity: 0; transform: translateY(-20px); }
-    to   { opacity: 1; transform: translateY(0); }
-  }
-
-  @media (max-width: 899px) {
-    body.header-hidden .top-header { transform: translateY(-100%); }
-  }
-
-  .header-logo {
-    width: 72px;
-    height: 72px;
-    object-fit: contain;
-    transition: transform var(--transition);
-  }
-
-  .header-text { display: flex; align-items: center; gap: 6px; }
-
-  .header-title {
-    font-family: 'Playfair Display', serif;
-    color: var(--white);
-    font-size: 1.6rem;
-    font-weight: 700;
-    line-height: 1.1;
-  }
-
-  /* ── DONATION TICKER ── */
-  .donate-ticker{
-    height:42px;
-    background:linear-gradient(90deg, #1F7A4A 0%, #25A35E 50%, #1F7A4A 100%);
-    overflow:hidden;
-    cursor:pointer;
-    display:flex;align-items:center;
-    box-shadow:0 -2px 12px rgba(0,0,0,0.2);
-    text-decoration:none;
-    -webkit-tap-highlight-color:transparent;
-  }
-
-  @media (max-width: 899px) {
-    .donate-ticker {
-      position:fixed;
-      bottom: var(--bottom-nav-h);
-      left:0;right:0;z-index:300;
-      border-top:2px solid var(--gold);
-    }
-  }
-
-  @media (min-width: 900px) {
-    .donate-ticker {
-      position: fixed;
-      top: var(--top-header-h);
-      left: 0; right: 0;
-      z-index: 99;
-      border-bottom: 2px solid var(--gold);
-    }
-  }
-
-  .donate-ticker:hover{background:linear-gradient(90deg, #25A35E 0%, #2DB870 50%, #25A35E 100%);}
-  .donate-ticker-track{
-    display:flex;align-items:center;
-    white-space:nowrap;
-    animation:dtScroll 35s linear infinite;
-    will-change:transform;
-  }
-  .donate-ticker:hover .donate-ticker-track,
-  .donate-ticker:active .donate-ticker-track{animation-play-state:paused;}
-  .donate-ticker-item{
-    display:inline-flex;align-items:center;gap:0.65rem;
-    padding:0 1.75rem;
-    color:#FFFFFF;
-    font-size:0.88rem;font-weight:600;letter-spacing:0.03em;
-    font-family:'Nunito Sans',sans-serif;
-  }
-  .donate-ticker-item strong{color:#FFE98A;font-weight:700;}
-  .donate-ticker-item .dt-heart{
-    display:inline-block;color:#FFE98A;font-size:1rem;line-height:1;
-    animation:dtPulse 1.8s ease-in-out infinite;
-  }
-  .donate-ticker-item .dt-sep{color:rgba(255,233,138,0.6);font-size:1.1rem;}
-  .donate-ticker-cta{
-    background:#FFE98A;color:#1F7A4A;
-    padding:0.22rem 0.7rem;border-radius:12px;
-    font-size:0.72rem;font-weight:800;text-transform:uppercase;
-    letter-spacing:0.08em;
-  }
-  @keyframes dtScroll{ from{transform:translateX(0);} to{transform:translateX(-50%);} }
-  @keyframes dtPulse{ 0%,100%{transform:scale(1);} 50%{transform:scale(1.25);} }
-
-  /* ── TOP NAVIGATION (Desktop only) ── */
-  .top-nav { display: none; }
-
-  @media (min-width: 900px) {
-    .top-nav {
-      position: fixed;
-      top: 122px;
-      left: 0; right: 0;
-      height: 60px;
-      background: white;
-      z-index: 98;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
-      border-bottom: 2px solid var(--gold);
-    }
-
-    .top-nav a {
-      flex: 1;
-      height: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-decoration: none;
-      color: var(--text);
-      font-weight: 600;
-      font-size: 1rem;
-      transition: all 0.3s ease;
-      border-right: 1px solid rgba(201, 151, 58, 0.2);
-      position: relative;
-    }
-
-    .top-nav a:last-child { border-right: none; }
-    .top-nav a:hover { background: var(--cream); color: var(--red); }
-
-    .top-nav a.active {
-      background: linear-gradient(135deg, var(--red-dark), var(--red));
-      color: white;
-      font-weight: 700;
-    }
-
-    .top-nav a.active::after {
-      content: '';
-      position: absolute;
-      bottom: 0; left: 0; right: 0;
-      height: 3px;
-      background: var(--gold-light);
-    }
-  }
-
-  /* ── BOTTOM NAV (Mobile only) ── */
-  .bottom-nav {
-    position: fixed;
-    bottom: 0; left: 0; right: 0;
-    height: var(--bottom-nav-h);
-    background: var(--white);
-    display: flex;
-    justify-content: space-around;
-    align-items: center;
-    box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
-    z-index: 95;
-    padding: 0 8px;
-  }
-
-  @media (min-width: 900px) { .bottom-nav { display: none; } }
-
-  .bn-item {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-decoration: none;
-    color: var(--text-light);
-    font-size: 0.7rem;
-    font-weight: 600;
-    padding: 8px 4px;
-    transition: color 0.2s;
-    border-radius: 8px;
-    position: relative;
-  }
-
-  .bn-item::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 0; right: 0;
-    height: 3px;
-    background: var(--red);
-    transform: scaleX(0);
-    transition: var(--transition);
-  }
-
-  .bn-item:hover { background: rgba(0,0,0,0.03); }
-  .bn-item.active { color: var(--red); background: var(--cream); }
-  .bn-item.active::before { transform: scaleX(1); }
-  .bn-icon { font-size: 1.5rem; margin-bottom: 4px; }
-
-  /* ── MAIN CONTENT ── */
-  .main-content {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 20px 16px 20px;
-    opacity: 0;
-    animation: fadeInContent 0.8s ease-out 0.4s forwards;
-  }
-
-  @keyframes fadeInContent {
-    from { opacity: 0; transform: translateY(20px); }
-    to   { opacity: 1; transform: translateY(0); }
-  }
-
-  /* ── PAGE HEADER ── */
-  .page-header { text-align: center; margin-bottom: 32px; padding: 24px 16px; }
-
-  .page-header h1 {
-    font-family: 'Amiri', serif;
-    font-size: 2rem;
-    color: var(--red);
-    margin-bottom: 8px;
-    font-weight: 700;
-  }
-
-  .page-header p { font-size: 1rem; color: var(--text-light); line-height: 1.6; }
-
-  /* ── FILTER TABS ── */
-  .filter-tabs {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 8px;
-    padding: 0 16px 20px;
-    margin-bottom: 24px;
-  }
-
-  @media (min-width: 600px) {
-    .filter-tabs { grid-template-columns: repeat(4, 1fr); gap: 10px; }
-  }
-
-  @media (min-width: 900px) {
-    .filter-tabs { grid-template-columns: repeat(8, 1fr); gap: 10px; }
-  }
-
-  .filter-btn {
-    padding: 10px 12px;
-    background: white;
-    border: 2px solid var(--gold);
-    border-radius: 24px;
-    color: var(--text);
-    font-size: 0.75rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.3s cubic-bezier(0.4,0,0.2,1);
-    white-space: normal;
-    text-align: center;
-    line-height: 1.3;
-    min-height: 40px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-family: inherit;
-  }
-
-  @media (min-width: 600px) {
-    .filter-btn { font-size: 0.85rem; min-height: 42px; }
-  }
-
-  @media (min-width: 900px) {
-    .filter-btn { font-size: 0.85rem; white-space: nowrap; min-height: auto; }
-  }
-
-  .filter-btn:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(201, 151, 58, 0.2);
-  }
-
-  .filter-btn.active {
-    background: linear-gradient(135deg, var(--red-dark), var(--red));
-    color: white;
-    border-color: var(--red);
-  }
-
-  /* ── EVENTS GRID ── */
-  .events-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 12px;
-    padding: 0 12px;
-  }
-
-  @media (min-width: 600px) {
-    .events-grid { grid-template-columns: repeat(3, 1fr); gap: 16px; padding: 0 16px; }
-  }
-
-  @media (min-width: 900px) {
-    .events-grid { grid-template-columns: repeat(3, 1fr); gap: 20px; padding: 0 16px; }
-  }
-
-  /* ── EVENT CARD ── */
-  .event-card {
-    background: white;
-    border-radius: 12px;
-    overflow: hidden;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
-    transition: all 0.4s cubic-bezier(0.4,0,0.2,1);
-    cursor: pointer;
-    opacity: 0;
-    animation: cardFadeIn 0.5s cubic-bezier(0.4,0,0.2,1) forwards;
-    border: 2px solid var(--gold);
-    display: flex;
-    flex-direction: column;
-  }
-
-  @keyframes cardFadeIn {
-    from { opacity: 0; transform: translateY(20px); }
-    to   { opacity: 1; transform: translateY(0); }
-  }
-
-  .event-card:nth-child(1) { animation-delay: 0.1s; }
-  .event-card:nth-child(2) { animation-delay: 0.15s; }
-  .event-card:nth-child(3) { animation-delay: 0.2s; }
-  .event-card:nth-child(4) { animation-delay: 0.25s; }
-  .event-card:nth-child(5) { animation-delay: 0.3s; }
-  .event-card:nth-child(6) { animation-delay: 0.35s; }
-  .event-card:nth-child(n+7) { animation-delay: 0.4s; }
-
-  .event-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 8px 24px rgba(0,0,0,0.12);
-  }
-
-  .event-poster {
-    width: 100%;
-    height: auto;
-    display: block;
-    background: var(--cream);
-  }
-
-  .event-content {
-    padding: 10px 12px 12px;
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-  }
-
-  @media (min-width: 600px) { .event-content { padding: 14px 16px 16px; } }
-
-  .event-category {
-    display: inline-block;
-    align-self: flex-start;
-    padding: 3px 10px;
-    background: linear-gradient(135deg, var(--gold-light), var(--gold));
-    color: var(--red-dark);
-    border-radius: 12px;
-    font-size: 0.75rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    margin-bottom: 8px;
-  }
-
-  .event-title {
-    font-family: 'Amiri', serif;
-    font-size: 1rem;
-    color: var(--red);
-    margin-bottom: 6px;
-    font-weight: 700;
-    line-height: 1.3;
-  }
-
-  @media (min-width: 600px) { .event-title { font-size: 1.15rem; } }
-
-  .event-date, .event-location {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    color: var(--text-light);
-    font-size: 0.78rem;
-    margin-bottom: 3px;
-  }
-
-  .event-location { margin-bottom: 10px; }
-
-  @media (min-width: 600px) {
-    .event-date, .event-location { font-size: 0.88rem; gap: 6px; }
-  }
-
-  .event-description {
-    color: var(--text);
-    font-size: 0.78rem;
-    line-height: 1.4;
-    margin-bottom: 10px;
-    display: -webkit-box;
-    -webkit-line-clamp: 3;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-  }
-
-  @media (min-width: 600px) { .event-description { font-size: 0.88rem; } }
-
-  .event-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    margin-top: auto;
-    color: var(--red);
-    font-weight: 600;
-    font-size: 0.9rem;
-    text-decoration: none;
-    transition: gap 0.3s cubic-bezier(0.4,0,0.2,1);
-  }
-
-  .event-link:hover { gap: 10px; }
-
-  /* ── EMPTY STATE ── */
-  .empty-state {
-    text-align: center;
-    padding: 60px 20px;
-    color: var(--text-light);
-    display: none;
-  }
-
-  .empty-state.visible { display: block; }
-  .empty-state .emoji { font-size: 3rem; margin-bottom: 16px; }
-
-  .empty-state h3 {
-    font-family: 'Amiri', serif;
-    font-size: 1.5rem;
-    color: var(--red);
-    margin-bottom: 8px;
-  }
-
-  .empty-state p { font-size: 1rem; }
-
-  /* ── MODAL ── */
-  .modal-overlay {
-    position: fixed;
-    top: 0; left: 0; right: 0; bottom: 0;
-    background: rgba(0,0,0,0.7);
-    z-index: 400;
-    display: none;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-  }
-
-  .modal-overlay.visible { display: flex; }
-
-  .modal {
-    background: white;
-    border-radius: 16px;
-    max-width: 600px;
-    width: 100%;
-    max-height: 90vh;
-    overflow-y: auto;
-    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
-    animation: modalSlideUp 0.4s cubic-bezier(0.4,0,0.2,1);
-  }
-
-  @keyframes modalSlideUp {
-    from { opacity: 0; transform: translateY(40px); }
-    to   { opacity: 1; transform: translateY(0); }
-  }
-
-  .modal-header { position: relative; padding: 0; }
-
-  .modal-poster {
-    width: 100%;
-    height: auto;
-    display: block;
-    border-radius: 16px 16px 0 0;
-  }
-
-  .modal-close {
-    position: absolute;
-    top: 12px; right: 12px;
-    width: 36px; height: 36px;
-    border-radius: 50%;
-    background: rgba(255,255,255,0.95);
-    border: none;
-    font-size: 1.5rem;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--text);
-    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
-    transition: transform 0.2s;
-  }
-
-  .modal-close:hover { transform: rotate(90deg); }
-
-  .modal-body { padding: 24px; }
-
-  .modal-category {
-    display: inline-block;
-    padding: 6px 14px;
-    background: linear-gradient(135deg, var(--gold-light), var(--gold));
-    color: var(--red-dark);
-    border-radius: 14px;
-    font-size: 0.8rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    margin-bottom: 12px;
-  }
-
-  .modal-title {
-    font-family: 'Amiri', serif;
-    font-size: 1.75rem;
-    color: var(--red);
-    margin-bottom: 16px;
-    font-weight: 700;
-    line-height: 1.3;
-  }
-
-  .modal-info { margin-bottom: 20px; }
-
-  .modal-info-item {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 12px;
-    color: var(--text);
-    font-size: 1rem;
-  }
-
-  .modal-info-icon { font-size: 1.2rem; color: var(--gold); }
-
-  .modal-description {
-    color: var(--text);
-    font-size: 1rem;
-    line-height: 1.7;
-    margin-bottom: 20px;
-  }
-
-  .modal-actions { display: flex; gap: 12px; }
-
-  .modal-btn {
-    flex: 1;
-    padding: 14px 24px;
-    border-radius: 10px;
-    font-size: 1rem;
-    font-weight: 700;
-    cursor: pointer;
-    transition: all 0.3s cubic-bezier(0.4,0,0.2,1);
-    text-decoration: none;
-    text-align: center;
-    border: none;
-    font-family: inherit;
-  }
-
-  .modal-btn-primary {
-    background: linear-gradient(135deg, var(--red-dark), var(--red));
-    color: white;
-  }
-
-  .modal-btn-primary:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(139, 26, 26, 0.3);
-  }
-
-  .modal-btn-secondary {
-    background: var(--cream);
-    color: var(--red);
-    border: 2px solid var(--gold);
-  }
-
-  .modal-btn-secondary:hover { background: var(--gold-light); }
-</style>
 </head>
 <body>
+<a class="skip" href="#main-content">Skip to main content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="arch" viewBox="0 0 200 128">
+    <path d="M10 128C10 70 52 34 100 12C148 34 190 70 190 128Z" style="fill:var(--glass,#0c1f4c)"/>
+    <g fill="none" stroke-width="20">
+      <path d="M10 128C10 70 52 34 100 12C148 34 190 70 190 128" stroke="#f0d3bb"/>
+      <path d="M10 128C10 70 52 34 100 12" stroke="#b9521d" stroke-dasharray="7.6 1.4"/>
+      <path d="M190 128C190 70 148 34 100 12" stroke="#b9521d" stroke-dasharray="7.6 1.4"/>
+    </g>
+    <path d="M92 4L100 0L108 4L104 24H96Z" fill="#96400f"/>
+  </symbol>
+  <symbol id="go" viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="wa" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.200-1.200l-.3-.2-3 .8.8-2.900-.2-.3A8.200 8.200 0 1 1 12 20.200zm4.500-6.100c-.2-.1-1.500-.7-1.700-.8-.2-.1-.4-.1-.6.1-.2.3-.6.800-.8 1-.1.200-.3.200-.5.100-1.500-.7-2.400-1.300-3.400-3-.3-.4.300-.4.700-1.300.1-.2 0-.3 0-.5l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.100-.7.300-.3.300-.9.900-.9 2.200s.9 2.500 1.100 2.700c.1.200 1.800 2.800 4.400 3.900 1.600.7 2.300.8 3.100.6.500-.1 1.500-.6 1.700-1.200.2-.6.2-1.100.1-1.200 0-.1-.2-.2-.5-.300z"/></symbol>
+</svg>
 
-<!-- TOP HEADER -->
-<header class="top-header">
-  <a href="index.html" aria-label="Go to homepage">
-    <img src="IMG_0931_transparent.png" alt="ICC Wembley Logo" class="header-logo">
-  </a>
-  <div class="header-text">
-    <h1 class="header-title">Events & Programs</h1>
+<header class="top">
+  <div class="in">
+    <a class="brand" href="index.html"><img src="images/logo.png" width="56" height="56" alt=""><span><span>Islamic Cultural</span><span>Centre Wembley</span></span></a>
+    <nav class="links" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="prayer-times.html">Prayer times</a>
+      <a href="madrassa.html">Madrassa</a>
+      <a href="events.html" aria-current="page">Events</a>
+      <a href="announcements.html">Announcements</a>
+      <a href="other.html">Other</a>
+    </nav>
+    <a class="btn brick" href="https://pay.easydonate.uk/iccwembley" target="_blank" rel="noopener">Donate</a>
   </div>
 </header>
 
-<!-- DONATION TICKER -->
-<a class="donate-ticker" href="https://pay.easydonate.uk/iccwembley" target="_blank" rel="noopener">
-  <div class="donate-ticker-track">
-    <span class="donate-ticker-item"><span class="dt-heart">❤</span>Support Your Masjid — Every Donation Counts<span class="donate-ticker-cta">Donate Now</span></span>
-    <span class="donate-ticker-item"><span class="dt-sep">✦</span></span>
-    <span class="donate-ticker-item">The Prophet ﷺ said: <strong>"Charity does not decrease wealth"</strong> — Sahih Muslim<span class="donate-ticker-cta">Give Lillah</span></span>
-    <span class="donate-ticker-item"><span class="dt-sep">✦</span></span>
-    <span class="donate-ticker-item"><span class="dt-heart">❤</span>Help us keep the masjid open for daily prayers, Jumu'ah &amp; Madrassa<span class="donate-ticker-cta">Donate</span></span>
-    <span class="donate-ticker-item"><span class="dt-sep">✦</span></span>
-
-    <!-- Duplicate for seamless loop -->
-    <span class="donate-ticker-item"><span class="dt-heart">❤</span>Support Your Masjid — Every Donation Counts<span class="donate-ticker-cta">Donate Now</span></span>
-    <span class="donate-ticker-item"><span class="dt-sep">✦</span></span>
-    <span class="donate-ticker-item">The Prophet ﷺ said: <strong>"Charity does not decrease wealth"</strong> — Sahih Muslim<span class="donate-ticker-cta">Give Lillah</span></span>
-    <span class="donate-ticker-item"><span class="dt-sep">✦</span></span>
-    <span class="donate-ticker-item"><span class="dt-heart">❤</span>Help us keep the masjid open for daily prayers, Jumu'ah &amp; Madrassa<span class="donate-ticker-cta">Donate</span></span>
-    <span class="donate-ticker-item"><span class="dt-sep">✦</span></span>
+<div class="phead">
+  <div class="txt">
+    <h1>Events and programmes</h1>
+    <p>Lectures, learning, health and youth activities at the masjid.</p>
   </div>
-</a>
+  <div class="wall side"><div class="win on"><svg class="arch" viewBox="0 0 200 128" aria-hidden="true"><use href="#arch"/></svg><div class="pane"><div><img src="images/logo.png" width="112" height="112" alt=""></div></div></div></div>
+</div>
 
-<!-- TOP NAVIGATION (Desktop only) -->
-<nav class="top-nav" role="navigation" aria-label="Main navigation">
-  <a href="index.html">Home</a>
-  <a href="prayer-times.html">Prayers</a>
-  <a href="madrassa.html">Madrassa</a>
-  <a href="events.html" class="active" aria-current="page">Events</a>
-  <a href="announcements.html">News</a>
-  <a href="other.html">Other</a>
-</nav>
-
-<!-- MAIN CONTENT -->
-<main class="main-content">
-
-  <div class="page-header">
-    <h1>📅 Events & Programs</h1>
-    <p>Discover our community programs, lectures, and activities</p>
-  </div>
-
+<main id="main-content">
+<div class="band"><div class="in">
   <!-- FILTER TABS
        To add a new filter, copy a button and change data-filter
        to the tag name you use in your events. -->
@@ -787,213 +163,105 @@ const eventsData = [
 
   <div class="events-grid" id="eventsGrid"></div>
 
-  <div class="empty-state" id="emptyState">
-    <div class="emoji">🔍</div>
-    <h3>No Programs Found</h3>
-    <p>Try selecting a different category</p>
-  </div>
+  <p class="empty-state" id="emptyState">Nothing in this category at the moment. Try another one.</p>
+</div></div>
 
+<dialog id="modal" aria-labelledby="modalTitle">
+  <img id="modalPoster" alt="">
+  <div class="modal-body">
+    <button class="modal-close" id="modalClose" aria-label="Close">&times;</button>
+    <span class="modal-category" id="modalCategory"></span>
+    <h2 id="modalTitle"></h2>
+    <dl><dt>When</dt><dd id="modalDate"></dd><dt>Time</dt><dd id="modalTime"></dd><dt>Where</dt><dd id="modalLocation"></dd></dl>
+    <p id="modalDescription"></p>
+    <div class="row"><a class="btn" id="modalCall" href="#">Call to ask or book</a><button class="btn brick" id="modalShare">Share</button></div>
+  </div>
+</dialog>
 </main>
 
-<!-- BOTTOM NAV (Mobile only) -->
-<nav class="bottom-nav" role="navigation" aria-label="Main navigation">
-  <a href="index.html" class="bn-item" aria-label="Home page">
-    <div class="bn-icon" aria-hidden="true">🕌</div>
-    <div>Home</div>
-  </a>
-  <a href="prayer-times.html" class="bn-item" aria-label="Prayer times">
-    <div class="bn-icon" aria-hidden="true">🕐</div>
-    <div>Prayers</div>
-  </a>
-  <a href="madrassa.html" class="bn-item" aria-label="Madrassa information">
-    <div class="bn-icon" aria-hidden="true">📖</div>
-    <div>Madrassa</div>
-  </a>
-  <a href="events.html" class="bn-item active" aria-label="Events calendar" aria-current="page">
-    <div class="bn-icon" aria-hidden="true">📅</div>
-    <div>Events</div>
-  </a>
-  <a href="announcements.html" class="bn-item" aria-label="Announcements">
-    <div class="bn-icon" aria-hidden="true">📢</div>
-    <div>News</div>
-  </a>
-  <a href="other.html" class="bn-item" aria-label="Other services">
-    <div class="bn-icon" aria-hidden="true">☰</div>
-    <div>Other</div>
-  </a>
+<footer class="on-dark"><div class="in">
+  <p>&copy; <span id="yr">2026</span> Islamic Cultural Centre Wembley<br>Registered Charity No. 1046683</p>
+  <ul><li><a href="prayer-times.html">Prayer times</a></li><li><a href="madrassa.html">Madrassa</a></li><li><a href="events.html" aria-current="page">Events</a></li><li><a href="announcements.html">Announcements</a></li><li><a href="about.html">About</a></li><li><a href="other.html">Other</a></li></ul>
+</div></footer>
+
+<a class="wa" href="https://wa.me/442089033760" target="_blank" rel="noopener" aria-label="Contact us on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg></a>
+
+<nav class="tabs" aria-label="Main navigation">
+  <a href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V12C4 8 8 6 12 3C16 6 20 8 20 12V21ZM9.500 21V16C9.500 14.500 11 14 12 13C13 14 14.500 14.500 14.500 16V21"/></svg>Home</a>
+  <a href="prayer-times.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.500 2"/></svg>Prayers</a>
+  <a href="madrassa.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C9 4 6 4 3 5V19C6 18 9 18 12 20C15 18 18 18 21 19V5C18 4 15 4 12 6ZM12 6V20"/></svg>Madrassa</a>
+  <a href="events.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6H20V20H4ZM4 10.500H20M8 3V7M16 3V7"/></svg>Events</a>
+  <a href="announcements.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V14H8L18 19V5L8 10ZM8 14V19H11V15.500M21 10V14"/></svg>News</a>
+  <a href="other.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7H20M4 12H20M4 17H20"/></svg>Other</a>
 </nav>
-
-<!-- EVENT MODAL -->
-<div class="modal-overlay" id="modalOverlay">
-  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="modal-header">
-      <img id="modalPoster" src="" alt="" class="modal-poster">
-      <button class="modal-close" id="modalClose" aria-label="Close">×</button>
-    </div>
-    <div class="modal-body">
-      <span class="modal-category" id="modalCategory"></span>
-      <h2 class="modal-title" id="modalTitle"></h2>
-      <div class="modal-info">
-        <div class="modal-info-item"><span class="modal-info-icon">📅</span><span id="modalDate"></span></div>
-        <div class="modal-info-item"><span class="modal-info-icon">🕐</span><span id="modalTime"></span></div>
-        <div class="modal-info-item"><span class="modal-info-icon">📍</span><span id="modalLocation"></span></div>
-      </div>
-      <p class="modal-description" id="modalDescription"></p>
-      <div class="modal-actions">
-        <a class="modal-btn modal-btn-primary" id="modalCall" href="#">📞 Call</a>
-        <button class="modal-btn modal-btn-secondary" id="modalShare">Share</button>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- ===== PAGE CODE — no need to edit below this line ===== -->
+<!-- ===== PAGE CODE: no need to edit below this line ===== -->
 <script>
-let currentEvent = null;
+{
+const $ = id => document.getElementById(id);
+const dialog = $('modal');
+let current;
 
-// Does this event match the selected filter?
-function matchesFilter(event, filter) {
-  if (filter === 'all') return true;
-  const tags = (event.tags || []).map(t => t.toLowerCase());
-  return (event.category || '').toLowerCase() === filter || tags.includes(filter);
-}
+const matches = (ev, f) => f === 'all' || (ev.category || '').toLowerCase() === f || (ev.tags || []).some(t => t.toLowerCase() === f);
 
 function renderEvents(filter = 'all') {
-  const grid = document.getElementById('eventsGrid');
-  const emptyState = document.getElementById('emptyState');
-  grid.innerHTML = '';
-
-  const filtered = eventsData.filter(ev => matchesFilter(ev, filter));
-  emptyState.classList.toggle('visible', filtered.length === 0);
-
-  filtered.forEach(event => {
-    const card = document.createElement('div');
+  const list = eventsData.filter(ev => matches(ev, filter));
+  $('emptyState').classList.toggle('visible', !list.length);
+  $('eventsGrid').replaceChildren(...list.map(ev => {
+    const card = document.createElement('article');
     card.className = 'event-card';
-
-    const img = document.createElement('img');
-    img.className = 'event-poster';
-    img.src = event.poster;
-    img.alt = event.title;
-    img.loading = 'lazy';
-
-    const content = document.createElement('div');
-    content.className = 'event-content';
-    content.innerHTML = `
-      <span class="event-category"></span>
-      <h3 class="event-title"></h3>
-      <div class="event-date"></div>
-      <div class="event-location"></div>
-      <p class="event-description"></p>
-      <a href="#" class="event-link">View Details →</a>
-    `;
-    content.querySelector('.event-category').textContent = event.category;
-    content.querySelector('.event-title').textContent = event.title;
-    content.querySelector('.event-date').textContent = '📅 ' + event.date;
-    content.querySelector('.event-location').textContent = '📍 ' + event.location;
-    content.querySelector('.event-description').textContent = event.description;
-
-    card.append(img, content);
-    card.addEventListener('click', (e) => {
-      e.preventDefault();
-      openModal(event);
-    });
-    grid.appendChild(card);
-  });
-}
-
-document.querySelectorAll('.filter-btn').forEach(btn => {
-  btn.addEventListener('click', () => {
-    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    renderEvents(btn.getAttribute('data-filter'));
-  });
-});
-
-function openModal(event) {
-  currentEvent = event;
-  document.getElementById('modalPoster').src = event.poster;
-  document.getElementById('modalPoster').alt = event.title;
-  document.getElementById('modalCategory').textContent = event.category;
-  document.getElementById('modalTitle').textContent = event.title;
-  document.getElementById('modalDate').textContent = event.date;
-  document.getElementById('modalTime').textContent = event.time;
-  document.getElementById('modalLocation').textContent = event.location;
-  document.getElementById('modalDescription').textContent = event.description;
-
-  const callBtn = document.getElementById('modalCall');
-  if (event.phone) {
-    callBtn.href = 'tel:' + event.phone.replace(/\s+/g, '');
-    callBtn.style.display = '';
-  } else {
-    callBtn.style.display = 'none';
-  }
-
-  document.getElementById('modalOverlay').classList.add('visible');
-  document.body.style.overflow = 'hidden';
-  document.querySelector('.donate-ticker').style.display = 'none';
-}
-
-function closeModal() {
-  document.getElementById('modalOverlay').classList.remove('visible');
-  document.body.style.overflow = '';
-  document.querySelector('.donate-ticker').style.display = 'flex';
-}
-
-document.getElementById('modalClose').addEventListener('click', closeModal);
-document.getElementById('modalOverlay').addEventListener('click', (e) => {
-  if (e.target.id === 'modalOverlay') closeModal();
-});
-document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') closeModal();
-});
-
-document.getElementById('modalShare').addEventListener('click', async () => {
-  if (!currentEvent) return;
-  const text = `${currentEvent.title} — ${currentEvent.date}, ${currentEvent.time} at ${currentEvent.location}`;
-  if (navigator.share) {
-    try {
-      await navigator.share({ title: currentEvent.title, text, url: window.location.href });
-    } catch (err) { /* share cancelled */ }
-  } else if (navigator.clipboard) {
-    try {
-      await navigator.clipboard.writeText(text + '\n' + window.location.href);
-      alert('Event details copied — you can paste them into a message.');
-    } catch (err) {
-      alert('Sharing is not supported on this browser');
+    card.innerHTML = `<span class="event-category"></span><h2></h2><p class="event-date"></p><p class="event-time"></p><button class="event-link">View details</button>`;
+    card.querySelector('.event-category').textContent = ev.category;
+    card.querySelector('h2').textContent = ev.title;
+    card.querySelector('.event-date').textContent = ev.date;
+    card.querySelector('.event-time').textContent = ev.time;
+    card.querySelector('button').setAttribute('aria-label', 'View details: ' + ev.title);
+    if (ev.poster) {
+      const img = new Image();
+      img.className = 'event-poster';
+      img.loading = 'lazy';
+      img.alt = '';
+      img.src = ev.poster;
+      card.prepend(img);
     }
-  } else {
-    alert('Sharing is not supported on this browser');
+    card.querySelector('button').addEventListener('click', () => openEvent(ev));
+    return card;
+  }));
+}
+
+function openEvent(ev) {
+  current = ev;
+  $('modalPoster').hidden = !ev.poster;
+  if (ev.poster) $('modalPoster').src = ev.poster;
+  $('modalPoster').alt = ev.title + ' poster';
+  for (const k of ['Category', 'Title', 'Date', 'Time', 'Location', 'Description']) $('modal' + k).textContent = ev[k.toLowerCase()];
+  // "phone" and the older "registerLink" both work
+  const link = ev.phone ? 'tel:' + ev.phone.replace(/\s+/g, '') : ev.registerLink;
+  $('modalCall').hidden = !link;
+  if (link) $('modalCall').href = link;
+  $('modalCall').textContent = !link || link.startsWith('tel:') ? 'Call to ask or book' : 'Book or register';
+  dialog.showModal();
+  dialog.scrollTop = 0;
+}
+$('modalClose').addEventListener('click', () => dialog.close());
+dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
+
+document.querySelectorAll('.filter-btn').forEach(btn => btn.addEventListener('click', () => {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.toggle('active', b === btn));
+  renderEvents(btn.dataset.filter);
+}));
+
+$('modalShare').addEventListener('click', async () => {
+  const text = `${current.title}: ${current.date}, ${current.time} at ${current.location}`;
+  try {
+    if (navigator.share) return await navigator.share({title: current.title, text, url: location.href});
+    await navigator.clipboard.writeText(text + '\n' + location.href);
+    alert('Event details copied. You can paste them into a message.');
+  } catch (e) {
+    if (e.name !== 'AbortError') alert('Sharing is not supported on this browser.');
   }
 });
-
-// ── AUTO-HIDE TOP HEADER ON SCROLL DOWN (MOBILE ONLY) ──
-(function(){
-  if (window.innerWidth >= 900) return;
-  let lastY = window.scrollY || 0;
-  let ticking = false;
-  const TOP_SAFE_ZONE = 10;
-  const DELTA = 3;
-
-  function onScroll(){
-    if (ticking) return;
-    ticking = true;
-    window.requestAnimationFrame(() => {
-      const y = window.scrollY || 0;
-      const diff = y - lastY;
-      if (y < TOP_SAFE_ZONE) {
-        document.body.classList.remove('header-hidden');
-      } else if (Math.abs(diff) >= DELTA) {
-        document.body.classList.toggle('header-hidden', diff > 0);
-      }
-      if (y < TOP_SAFE_ZONE || Math.abs(diff) >= DELTA) lastY = y;
-      ticking = false;
-    });
-  }
-  window.addEventListener('scroll', onScroll, {passive:true});
-})();
-
 renderEvents();
+}
 </script>
-
 </body>
 </html>

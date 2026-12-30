@@ -1,789 +1,59 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Islamic Cultural Centre Wembley - Important announcements and updates from the masjid">
-<title>ICC Wembley — Announcements</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Nunito+Sans:wght@300;400;600;700&family=Amiri:wght@400;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --red: #8B1A1A;
-    --red-dark: #6B1010;
-    --gold: #C9973A;
-    --gold-light: #E8B84B;
-    --cream: #FDF8F0;
-    --white: #ffffff;
-    --text: #2C1810;
-    --text-light: #6B5B4E;
-    --bottom-nav-h: 70px;
-    --ticker-h: 42px;
-    --top-header-h: 80px;
-    --top-nav-h: 50px;
-    --safe-bottom: env(safe-area-inset-bottom, 0px);
-    --transition: 0.3s cubic-bezier(0.4,0,0.2,1);
-  }
-
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-
-  html {
-    scroll-behavior: smooth;
-    scroll-padding-top: var(--top-header-h);
-  }
-
-  body {
-    font-family: 'Nunito Sans', sans-serif;
-    background: var(--cream);
-    color: var(--text);
-    overflow-x: hidden;
-    padding-top: var(--top-header-h);
-    padding-bottom: calc(var(--bottom-nav-h) + var(--ticker-h) + var(--safe-bottom));
-    -webkit-overflow-scrolling: touch;
-  }
-
-  /* ── SKIP LINK FOR ACCESSIBILITY ── */
-  .skip-link {
-    position: absolute;
-    top: -100px;
-    left: 10px;
-    background: var(--red);
-    color: white;
-    padding: 8px 16px;
-    text-decoration: none;
-    border-radius: 4px;
-    z-index: 1000;
-    font-weight: 600;
-  }
-
-  .skip-link:focus {
-    top: 10px;
-    outline: 3px solid var(--gold);
-  }
-
-  /* ── SCREEN READER ONLY ── */
-  .sr-only {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    margin: -1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
-    border-width: 0;
-  }
-
-  /* ── TOP HEADER ── */
-  .top-header {
-    position: fixed;
-    top: 0; left: 0; right: 0;
-    height: var(--top-header-h);
-    background: linear-gradient(135deg, var(--red-dark) 0%, var(--red) 100%);
-    z-index: 100;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-    padding: 14px 20px;
-    box-shadow: 0 2px 16px rgba(0,0,0,0.15);
-    border-bottom: 3px solid var(--gold);
-    opacity: 0;
-    animation: fadeInHeader 0.6s ease-out forwards;
-  }
-
-  @keyframes fadeInHeader {
-    from {
-      opacity: 0;
-      transform: translateY(-20px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-
-  .header-logo {
-    width: 72px; height: 72px;
-    border-radius: 0%;
-    object-fit: contain;
-    background: transparent;
-  }
-
-  .header-text {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-  }
-
-  .header-title {
-    font-family: 'Playfair Display', serif;
-    color: var(--white);
-    font-size: 2rem;
-    font-weight: 700;
-    line-height: 1.1;
-  }
-
-  .header-divider {
-    color: var(--gold-light);
-    font-size: 1.2rem;
-    margin: 0 2px;
-  }
-
-  .header-subtitle {
-    color: var(--gold-light);
-    font-size: 1.5rem;
-    font-weight: 700;
-    font-family: 'Playfair Display', serif;
-    line-height: 1.1;
-  }
-
-  /* ── MAIN CONTENT ── */
-  .main-content {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 20px 16px 20px;
-    opacity: 0;
-    animation: fadeInContent 0.8s ease-out 0.4s forwards;
-  }
-
-  @keyframes fadeInContent {
-    from {
-      opacity: 0;
-      transform: translateY(20px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-
-  /* Page header */
-  .page-header {
-    text-align: center;
-    margin-bottom: 32px;
-    padding: 24px 20px;
-    background: white;
-    border-radius: 16px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
-  }
-
-  .page-header h1 {
-    font-family: 'Amiri', serif;
-    font-size: 2rem;
-    color: var(--red);
-    margin-bottom: 8px;
-  }
-
-  .page-header p {
-    color: var(--text-light);
-    font-size: 1rem;
-  }
-
-  /* Announcements grid layout */
-  .announcements-container {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 12px;
-  }
-
-  @media (min-width: 600px) {
-    .announcements-container {
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-    }
-  }
-
-  @media (min-width: 900px) {
-    .announcements-container {
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
-    }
-  }
-
-  .announcement-card {
-    background: white;
-    border-radius: 12px;
-    padding: 12px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
-    border-left: 4px solid var(--gold);
-    transition: all 0.3s ease;
-    opacity: 0;
-    animation: cardFadeIn 0.5s cubic-bezier(0.4,0,0.2,1) forwards;
-    animation-delay: 0.5s;
-    border: 2px solid gold;
-    display: flex;
-    flex-direction: column;
-    cursor: pointer;
-  }
-
-  @media (min-width: 600px) {
-    .announcement-card {
-      padding: 16px;
-    }
-  }
-
-  @media (min-width: 900px) {
-    .announcement-card {
-      padding: 20px;
-    }
-  }
-
-  @keyframes cardFadeIn {
-    from {
-      opacity: 0;
-      transform: translateY(20px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-
-  .announcement-card:hover {
-    box-shadow: 0 4px 16px rgba(0,0,0,0.1);
-    transform: translateY(-2px);
-  }
-
-  .announcement-card.urgent {
-    border-left-color: var(--red);
-    background: linear-gradient(135deg, rgba(139,26,26,0.02) 0%, white 100%);
-  }
-
-  .announcement-card.collapsed .announcement-content {
-    display: -webkit-box;
-    -webkit-line-clamp: 3;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-  }
-
-  .announcement-card.collapsed .announcement-poster img {
-    max-height: 130px;
-    object-fit: cover;
-  }
-
-  @media (min-width: 600px) {
-    .announcement-card.collapsed .announcement-poster img {
-      max-height: 180px;
-    }
-  }
-
-  .announcement-card.collapsed .announcement-footer,
-  .announcement-card.collapsed .expand-toggle {
-    display: none;
-  }
-
-  .announcement-card.expanded {
-    grid-column: 1 / -1;
-  }
-
-  .announcement-header {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    margin-bottom: 12px;
-    gap: 12px;
-  }
-
-  .announcement-title {
-    font-family: 'Amiri', serif;
-    font-size: 0.95rem;
-    color: var(--red);
-    font-weight: 700;
-    flex: 1;
-  }
-
-  @media (min-width: 600px) {
-    .announcement-title {
-      font-size: 1.1rem;
-    }
-  }
-
-  @media (min-width: 900px) {
-    .announcement-title {
-      font-size: 1.2rem;
-    }
-  }
-
-  .announcement-badge {
-    display: inline-block;
-    padding: 4px 12px;
-    border-radius: 20px;
-    font-size: 0.7rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    white-space: nowrap;
-  }
-
-  .badge-urgent {
-    background: var(--red);
-    color: white;
-  }
-
-  .badge-info {
-    background: var(--gold-light);
-    color: var(--text);
-  }
-
-  .badge-event {
-    background: #2E7D32;
-    color: white;
-  }
-
-  .announcement-date {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    color: var(--text-light);
-    font-size: 0.72rem;
-    margin-bottom: 8px;
-  }
-
-  .announcement-date svg {
-    width: 14px;
-    height: 14px;
-    fill: var(--text-light);
-  }
-
-  .announcement-content {
-    color: var(--text);
-    line-height: 1.5;
-    margin-bottom: 10px;
-    font-size: 0.8rem;
-  }
-
-  @media (min-width: 600px) {
-    .announcement-content {
-      font-size: 0.9rem;
-    }
-  }
-
-  @media (min-width: 900px) {
-    .announcement-content {
-      font-size: 0.95rem;
-    }
-  }
-
-  .announcement-content p {
-    margin-bottom: 10px;
-  }
-
-  .announcement-content ul {
-    margin: 10px 0;
-    padding-left: 20px;
-  }
-
-  .announcement-content strong {
-    color: var(--red);
-  }
-
-  .announcement-poster {
-    margin: 12px 0;
-  }
-
-  .announcement-poster img {
-    width: 100%;
-    height: auto;
-    border-radius: 8px;
-    transition: all 0.3s ease;
-  }
-
-  .announcement-footer {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding-top: 12px;
-    border-top: 1px solid rgba(0,0,0,0.05);
-    color: var(--text-light);
-    font-size: 0.85rem;
-    margin-top: auto;
-  }
-
-  .announcement-footer svg {
-    width: 18px;
-    height: 18px;
-    fill: var(--red);
-    flex-shrink: 0;
-  }
-
-  .expand-toggle {
-    text-align: center;
-    padding-top: 8px;
-    color: var(--red);
-    font-weight: 600;
-    font-size: 0.85rem;
-    cursor: pointer;
-    margin-top: auto;
-  }
-
-  .expand-toggle:hover {
-    color: var(--red-dark);
-  }
-
-  /* Hidden class for expired announcements */
-  .hidden {
-    display: none !important;
-  }
-
-  /* DONATION TICKER */
-  .donate-ticker {
-    position: fixed;
-    bottom: calc(var(--bottom-nav-h) + var(--safe-bottom));
-    left: 0;
-    right: 0;
-    height: var(--ticker-h);
-    will-change: bottom;
-    background: linear-gradient(90deg, #1F7A4A 0%, #26A65B 100%);
-    border-top: 2px solid var(--gold);
-    overflow: hidden;
-    z-index: 90;
-    cursor: pointer;
-    text-decoration: none;
-    display: flex;
-    align-items: center;
-  }
-
-  .donate-ticker-track {
-    display: inline-flex;
-    white-space: nowrap;
-    animation: dtScroll 40s linear infinite;
-  }
-
-  @keyframes dtScroll {
-    from { transform: translateX(0); }
-    to { transform: translateX(-50%); }
-  }
-
-  .donate-ticker:hover .donate-ticker-track,
-  .donate-ticker:active .donate-ticker-track {
-    animation-play-state: paused;
-  }
-
-  .donate-ticker-item {
-    display: inline-flex;
-    align-items: center;
-    padding: 0 1.75rem;
-    gap: 0.5rem;
-    color: #FFFFFF;
-    font-size: 0.88rem;
-    font-weight: 600;
-    letter-spacing: 0.03em;
-    font-family: 'Nunito Sans', sans-serif;
-  }
-
-  .donate-ticker-item strong {
-    color: #FFE98A;
-    font-weight: 700;
-  }
-
-  .donate-ticker-item .dt-heart {
-    display: inline-block;
-    color: #FFE98A;
-    font-size: 1rem;
-    line-height: 1;
-    animation: dtPulse 1.8s ease-in-out infinite;
-  }
-
-  .donate-ticker-item .dt-sep {
-    color: rgba(255,233,138,0.6);
-    font-size: 1.1rem;
-  }
-
-  .donate-ticker-cta {
-    background: #FFE98A;
-    color: #1F7A4A;
-    padding: 0.22rem 0.7rem;
-    border-radius: 12px;
-    font-size: 0.72rem;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-  }
-
-  @keyframes dtPulse {
-    0%, 100% { transform: scale(1); }
-    50% { transform: scale(1.25); }
-  }
-
-  @media(max-width: 500px) {
-    .donate-ticker-item {
-      font-size: 0.78rem;
-      padding: 0 1.25rem;
-      gap: 0.5rem;
-    }
-    .donate-ticker-cta {
-      font-size: 0.66rem;
-      padding: 0.18rem 0.55rem;
-    }
-  }
-
-  /* ── BOTTOM NAV ── */
-  .bottom-nav {
-    position: fixed;
-    bottom: 0; left: 0; right: 0;
-    height: calc(var(--bottom-nav-h) + var(--safe-bottom));
-    padding-bottom: var(--safe-bottom);
-    background: var(--white);
-    display: flex;
-    box-shadow: 0 -2px 16px rgba(0,0,0,0.1);
-    z-index: 100;
-  }
-
-  .bn-item {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 4px;
-    text-decoration: none;
-    color: var(--text-light);
-    font-size: 0.75rem;
-    font-weight: 600;
-    transition: all 0.2s ease;
-    position: relative;
-  }
-
-  .bn-item:hover {
-    color: var(--red);
-    background: var(--cream);
-  }
-
-  .bn-item.active {
-    color: var(--red);
-    background: var(--cream);
-  }
-
-  .bn-item.active::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 0; right: 0;
-    height: 3px;
-    background: var(--red);
-  }
-
-  .bn-icon {
-    font-size: 1.5rem;
-  }
-
-  /* Responsive */
-  @media (max-width: 600px) {
-    .header-title {
-      font-size: 2rem;
-    }
-    
-    .header-subtitle {
-      font-size: 1.2rem;
-    }
-  }
-
-  /* ── APP DOWNLOAD BUTTONS ── */
-  .app-download-btns {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    margin-top: 12px;
-  }
-
-  .app-btn {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    padding: 10px 16px;
-    border-radius: 10px;
-    font-family: 'Nunito Sans', sans-serif;
-    font-size: 0.9rem;
-    font-weight: 700;
-    text-decoration: none;
-    transition: all 0.25s cubic-bezier(0.4,0,0.2,1);
-    border: 2px solid transparent;
-  }
-
-  .app-btn:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 16px rgba(0,0,0,0.15);
-  }
-
-  .app-btn-ios {
-    background: #000000;
-    color: #ffffff;
-    border-color: #000000;
-  }
-
-  .app-btn-ios:hover {
-    background: #222222;
-  }
-
-  .app-btn-android {
-    background: #01875f;
-    color: #ffffff;
-    border-color: #01875f;
-  }
-
-  .app-btn-android:hover {
-    background: #016a4b;
-  }
-
-  /* ── DESKTOP NAVIGATION (like main website) ── */
-  
-  /* Hide top nav on mobile by default */
-  .top-nav {
-    display: none;
-  }
-  
-  @media (min-width: 769px) {
-    /* Desktop body padding to account for fixed header, ticker, and top nav */
-    body {
-      padding-top: calc(var(--top-header-h) + var(--ticker-h) + var(--top-nav-h));
-      padding-bottom: 20px; /* Remove bottom nav padding on desktop */
-    }
-
-    /* Hide mobile bottom navigation on desktop */
-    .bottom-nav {
-      display: none;
-    }
-
-    /* Position donation ticker below header */
-    .donate-ticker {
-      top: var(--top-header-h);
-      bottom: auto;
-      z-index: 99;
-    }
-
-    /* Desktop top navigation - matching main website style */
-    .top-nav {
-      display: flex;
-      position: fixed;
-      top: calc(var(--top-header-h) + var(--ticker-h));
-      left: 0;
-      right: 0;
-      height: var(--top-nav-h);
-      background: white;
-      border-bottom: 2px solid var(--gold);
-      z-index: 98;
-      align-items: center;
-      justify-content: center;
-      gap: 0;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
-      transform: translateY(0);
-      transition: transform 0.3s ease;
-      will-change: transform;
-    }
-
-    .top-nav a {
-      flex: 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      height: 100%;
-      text-decoration: none;
-      color: var(--text);
-      font-weight: 600;
-      font-size: 0.95rem;
-      transition: all 0.2s ease;
-      border-right: 1px solid rgba(201, 151, 58, 0.2);
-      position: relative;
-    }
-
-    .top-nav a:last-child {
-      border-right: none;
-    }
-
-    .top-nav a:hover {
-      background: var(--cream);
-      color: var(--red);
-    }
-
-    .top-nav a::after {
-      content: '';
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      height: 3px;
-      background: var(--gold);
-      transform: scaleX(0);
-      transition: transform 0.2s ease;
-    }
-
-    .top-nav a:hover::after {
-      transform: scaleX(1);
-    }
-
-    /* Active state for current page */
-    .top-nav a.active {
-      color: var(--red);
-      background: var(--cream);
-    }
-
-    .top-nav a.active::after {
-      transform: scaleX(1);
-    }
-  }
-
-</style>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Announcements | ICC Wembley</title>
+<meta name="description" content="Important updates and news from Islamic Cultural Centre Wembley.">
+<meta name="theme-color" content="#14357a">
+<link rel="icon" href="images/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;600;700&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
+<a class="skip" href="#main-content">Skip to main content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="arch" viewBox="0 0 200 128">
+    <path d="M10 128C10 70 52 34 100 12C148 34 190 70 190 128Z" style="fill:var(--glass,#0c1f4c)"/>
+    <g fill="none" stroke-width="20">
+      <path d="M10 128C10 70 52 34 100 12C148 34 190 70 190 128" stroke="#f0d3bb"/>
+      <path d="M10 128C10 70 52 34 100 12" stroke="#b9521d" stroke-dasharray="7.6 1.4"/>
+      <path d="M190 128C190 70 148 34 100 12" stroke="#b9521d" stroke-dasharray="7.6 1.4"/>
+    </g>
+    <path d="M92 4L100 0L108 4L104 24H96Z" fill="#96400f"/>
+  </symbol>
+  <symbol id="go" viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="wa" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.200-1.200l-.3-.2-3 .8.8-2.900-.2-.3A8.200 8.200 0 1 1 12 20.200zm4.500-6.100c-.2-.1-1.500-.7-1.700-.8-.2-.1-.4-.1-.6.1-.2.3-.6.800-.8 1-.1.200-.3.200-.5.100-1.500-.7-2.400-1.300-3.400-3-.3-.4.300-.4.700-1.300.1-.2 0-.3 0-.5l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.100-.7.300-.3.300-.9.900-.9 2.200s.9 2.500 1.100 2.700c.1.200 1.800 2.800 4.400 3.900 1.600.7 2.300.8 3.100.6.500-.1 1.500-.6 1.700-1.200.2-.6.2-1.100.1-1.200 0-.1-.2-.2-.5-.300z"/></symbol>
+</svg>
 
-<!-- Skip link for accessibility -->
-<a href="#main-content" class="skip-link">Skip to main content</a>
-
-<!-- Top Header -->
-<header class="top-header" role="banner">
-  <a href="index.html" aria-label="Go to homepage">
-    <img src="IMG_0931_transparent.png" alt="ICC Wembley Logo" class="header-logo">
-  </a>
-  <div class="header-text">
-    <span class="header-title">Announcements</span>
+<header class="top">
+  <div class="in">
+    <a class="brand" href="index.html"><img src="images/logo.png" width="56" height="56" alt=""><span><span>Islamic Cultural</span><span>Centre Wembley</span></span></a>
+    <nav class="links" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="prayer-times.html">Prayer times</a>
+      <a href="madrassa.html">Madrassa</a>
+      <a href="events.html">Events</a>
+      <a href="announcements.html" aria-current="page">Announcements</a>
+      <a href="other.html">Other</a>
+    </nav>
+    <a class="btn brick" href="https://pay.easydonate.uk/iccwembley" target="_blank" rel="noopener">Donate</a>
   </div>
 </header>
 
-<!-- DONATION TICKER -->
-<a class="donate-ticker" href="https://pay.easydonate.uk/iccwembley" target="_blank" rel="noopener" aria-label="Donate to ICC Wembley">
-  <div class="donate-ticker-track">
-    <span class="donate-ticker-item"><span class="dt-heart">❤</span>Support Your Masjid — Every Donation Counts<span class="donate-ticker-cta">Donate Now</span></span>
-    <span class="donate-ticker-item"><span class="dt-sep">✦</span></span>
-    <span class="donate-ticker-item">The Prophet ﷺ said: <strong>"Charity does not decrease wealth"</strong> — Sahih Muslim<span class="donate-ticker-cta">Give Lillah</span></span>
-    <span class="donate-ticker-item"><span class="dt-sep">✦</span></span>
-    <span class="donate-ticker-item"><span class="dt-heart">❤</span>Help us keep the masjid open for daily prayers, Jumu'ah &amp; Madrassa<span class="donate-ticker-cta">Donate</span></span>
-    <span class="donate-ticker-item"><span class="dt-sep">✦</span></span>
-    <span class="donate-ticker-item">Your <strong>Lillah</strong> supports our community — Tap to give<span class="donate-ticker-cta">Contribute</span></span>
-    <span class="donate-ticker-item"><span class="dt-sep">✦</span></span>
-
-    <!-- Duplicate for seamless loop -->
-    <span class="donate-ticker-item"><span class="dt-heart">❤</span>Support Your Masjid — Every Donation Counts<span class="donate-ticker-cta">Donate Now</span></span>
-    <span class="donate-ticker-item"><span class="dt-sep">✦</span></span>
-    <span class="donate-ticker-item">The Prophet ﷺ said: <strong>"Charity does not decrease wealth"</strong> — Sahih Muslim<span class="donate-ticker-cta">Give Lillah</span></span>
-    <span class="donate-ticker-item"><span class="dt-sep">✦</span></span>
-    <span class="donate-ticker-item"><span class="dt-heart">❤</span>Help us keep the masjid open for daily prayers, Jumu'ah &amp; Madrassa<span class="donate-ticker-cta">Donate</span></span>
-    <span class="donate-ticker-item"><span class="dt-sep">✦</span></span>
-    <span class="donate-ticker-item">Your <strong>Lillah</strong> supports our community — Tap to give<span class="donate-ticker-cta">Contribute</span></span>
-    <span class="donate-ticker-item"><span class="dt-sep">✦</span></span>
-  </div>
-</a>
-
-<!-- TOP NAV (Desktop only) -->
-<nav class="top-nav" role="navigation" aria-label="Main navigation">
-  <a href="index.html">Home</a>
-  <a href="prayer-times.html">Prayer Times</a>
-  <a href="madrassa.html">Madrassa</a>
-  <a href="events.html">Events</a>
-  <a href="announcements.html" class="active" aria-current="page">Announcements</a>
-  <a href="other.html">Other</a>
-</nav>
-
-<!-- Main Content -->
-<main class="main-content" id="main-content">
-  
-  <!-- Page Header -->
-  <div class="page-header">
+<div class="phead">
+  <div class="txt">
     <h1>Announcements</h1>
-    <p>Important updates and news from ICC Wembley</p>
+    <p>Important updates and news from the masjid.</p>
   </div>
+  <div class="wall side"><div class="win on"><svg class="arch" viewBox="0 0 200 128" aria-hidden="true"><use href="#arch"/></svg><div class="pane"><div><img src="images/logo.png" width="112" height="112" alt=""></div></div></div></div>
+</div>
 
-  <!-- Announcements Container -->
-  <div class="announcements-container">
+<main id="main-content">
+<!-- Announcements Container: paste new announcements above the closing </div> just before </main> -->
+<div class="band announcements-container">
     
     <!-- EVENT DAY PARKING -->
     <article class="announcement-card collapsed" onclick="toggleCard(this)">
@@ -881,10 +151,10 @@
         <p>Download Mawaqit today and never miss a prayer time again!</p>
         <div class="app-download-btns" onclick="event.stopPropagation()">
           <a href="https://apps.apple.com/gb/app/mawaqit-prayer-times-mosque/id1460522683" target="_blank" rel="noopener" class="app-btn app-btn-ios">
-            🍏 Download for Apple iOS
+            Download for Apple iOS
           </a>
           <a href="https://play.google.com/store/apps/details?id=com.kanout.mawaqit" target="_blank" rel="noopener" class="app-btn app-btn-android">
-            🤖 Download for Android
+            Download for Android
           </a>
         </div>
       </div>
@@ -927,141 +197,51 @@
       <div class="expand-toggle">Click to read more</div>
     </article>
 
-  </div>
-
+</div>
 </main>
 
-<!-- BOTTOM NAV -->
-<nav class="bottom-nav" role="navigation" aria-label="Main navigation">
-  <a href="index.html" class="bn-item" aria-label="Home page">
-    <div class="bn-icon" aria-hidden="true">🕌</div>
-    <div>Home</div>
-  </a>
-  <a href="prayer-times.html" class="bn-item" aria-label="Prayer times">
-    <div class="bn-icon" aria-hidden="true">🕐</div>
-    <div>Prayers</div>
-  </a>
-  <a href="madrassa.html" class="bn-item" aria-label="Madrassa information">
-    <div class="bn-icon" aria-hidden="true">📖</div>
-    <div>Madrassa</div>
-  </a>
-  <a href="events.html" class="bn-item" aria-label="Events calendar">
-    <div class="bn-icon" aria-hidden="true">📅</div>
-    <div>Events</div>
-  </a>
-  <a href="announcements.html" class="bn-item active" aria-label="Announcements" aria-current="page">
-    <div class="bn-icon" aria-hidden="true">📢</div>
-    <div>News</div>
-  </a>
-  <a href="other.html" class="bn-item" aria-label="Other services">
-    <div class="bn-icon" aria-hidden="true">☰</div>
-    <div>Other</div>
-  </a>
+<footer class="on-dark"><div class="in">
+  <p>&copy; <span id="yr">2026</span> Islamic Cultural Centre Wembley<br>Registered Charity No. 1046683</p>
+  <ul><li><a href="prayer-times.html">Prayer times</a></li><li><a href="madrassa.html">Madrassa</a></li><li><a href="events.html">Events</a></li><li><a href="announcements.html" aria-current="page">Announcements</a></li><li><a href="about.html">About</a></li><li><a href="other.html">Other</a></li></ul>
+</div></footer>
+
+<a class="wa" href="https://wa.me/442089033760" target="_blank" rel="noopener" aria-label="Contact us on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg></a>
+
+<nav class="tabs" aria-label="Main navigation">
+  <a href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V12C4 8 8 6 12 3C16 6 20 8 20 12V21ZM9.500 21V16C9.500 14.500 11 14 12 13C13 14 14.500 14.500 14.500 16V21"/></svg>Home</a>
+  <a href="prayer-times.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.500 2"/></svg>Prayers</a>
+  <a href="madrassa.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C9 4 6 4 3 5V19C6 18 9 18 12 20C15 18 18 18 21 19V5C18 4 15 4 12 6ZM12 6V20"/></svg>Madrassa</a>
+  <a href="events.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6H20V20H4ZM4 10.500H20M8 3V7M16 3V7"/></svg>Events</a>
+  <a href="announcements.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V14H8L18 19V5L8 10ZM8 14V19H11V15.500M21 10V14"/></svg>News</a>
+  <a href="other.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7H20M4 12H20M4 17H20"/></svg>Other</a>
 </nav>
-
 <script>
-// ── AUTO-HIDE TOP HEADER ON SCROLL DOWN, SHOW ON SCROLL UP (MOBILE ONLY) ──
-(function(){
-  let lastY = window.scrollY || 0;
-  let ticking = false;
-  const TOP_SAFE_ZONE = 80;
-  const DELTA = 8;
-
-  function onScroll(){
-    // Skip on desktop (769px and above)
-    if(window.innerWidth >= 769) return;
-    
-    if(ticking) return;
-    ticking = true;
-    window.requestAnimationFrame(() => {
-      const y = window.scrollY || 0;
-      const diff = y - lastY;
-
-      // Add/remove scrolled class for WhatsApp fade effect
-      if(y > 100) {
-        document.body.classList.add('scrolled');
-      } else {
-        document.body.classList.remove('scrolled');
-      }
-
-      // Always show near top
-      if(y < TOP_SAFE_ZONE){
-        document.body.classList.remove('header-hidden');
-        lastY = y;
-        ticking = false;
-        return;
-      }
-
-      if(Math.abs(diff) < DELTA){ ticking = false; return; }
-
-      if(diff > 0){
-        document.body.classList.add('header-hidden');
-      } else {
-        document.body.classList.remove('header-hidden');
-      }
-      lastY = y;
-      ticking = false;
+// Open one announcement at a time (called from each card)
+function toggleCard(card) {
+  if (window.event && window.event.target.closest && window.event.target.closest('a')) return;
+  const open = card.classList.contains('collapsed');
+  document.querySelectorAll('.announcement-card').forEach(c => show(c, c === card && open));
+  if (open) card.scrollIntoView({behavior: 'smooth', block: 'start'});
+}
+function show(card, open) {
+  card.classList.toggle('collapsed', !open);
+  card.classList.toggle('expanded', open);
+  const t = card.querySelector('.expand-toggle');
+  if (t) { t.textContent = open ? 'Show less' : 'Read more'; t.setAttribute('aria-expanded', open); }
+}
+document.querySelectorAll('.announcement-card').forEach(card => {
+  show(card, false);
+  const t = card.querySelector('.expand-toggle');
+  if (t) {
+    t.tabIndex = 0;
+    t.setAttribute('role', 'button');
+    t.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); t.click(); }
     });
   }
-  window.addEventListener('scroll', onScroll, {passive:true});
-})();
-
-// ── TOGGLE CARD EXPAND/COLLAPSE ──
-function toggleCard(card) {
-  const isExpanded = card.classList.contains('expanded');
-  
-  // Collapse all cards
-  document.querySelectorAll('.announcement-card').forEach(c => {
-    c.classList.remove('expanded');
-    c.classList.add('collapsed');
-  });
-  
-  // If this card wasn't expanded, expand it
-  if (!isExpanded) {
-    card.classList.remove('collapsed');
-    card.classList.add('expanded');
-    // Scroll to card
-    setTimeout(() => {
-      card.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }, 100);
-  }
-}
-
-// ── FIX TICKER POSITION BASED ON ACTUAL NAV HEIGHT (MOBILE ONLY) ──
-(function() {
-  function fixTickerPosition() {
-    // Skip on desktop (769px and above)
-    if(window.innerWidth >= 769) return;
-    
-    const nav = document.querySelector('.bottom-nav');
-    const ticker = document.querySelector('.donate-ticker');
-    if (!nav || !ticker) return;
-    const navH = nav.getBoundingClientRect().height;
-    ticker.style.bottom = navH + 'px';
-    // Also fix body padding
-    document.body.style.paddingBottom = (navH + ticker.getBoundingClientRect().height) + 'px';
-  }
-  fixTickerPosition();
-  window.addEventListener('resize', fixTickerPosition);
-  // Run again after fonts/layout settle
-  setTimeout(fixTickerPosition, 300);
-})();
-
-
-(function(){
-  const now = new Date();
-  
-  // Check all announcements with expiry dates
-  document.querySelectorAll('.announcement-card[data-expiry]').forEach(card => {
-    const expiryDate = new Date(card.getAttribute('data-expiry'));
-    
-    // If current date is past expiry, hide the announcement
-    if (now >= expiryDate) {
-      card.classList.add('hidden');
-    }
-  });
-})();
-
+  // data-expiry="YYYY-MM-DD" hides the card once that date arrives
+  if (card.dataset.expiry && new Date() >= new Date(card.dataset.expiry)) card.classList.add('hidden');
+});
 </script>
 </body>
 </html>
