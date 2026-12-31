@@ -6,7 +6,7 @@ Address: https://www.iccwembley.co.uk/tv/
 
 | When | Screen |
 |---|---|
-| Normally | Clock, dates, start and jamaat times, countdown, sunrise, Jumu'ah, notices. Once a jamaat has finished, that prayer shows tomorrow's times |
+| Normally | Start and jamaat times as large as possible, clock, dates and countdown, with one line below for sunrise, Jumu'ah and jamaat changes. Once a jamaat has finished, that prayer shows tomorrow's times |
 | Between prayers | Prayer times for 3 minutes, then a full-screen poster for 1 minute, then prayer times, then the next poster. Not in the 5 minutes before a jamaat |
 | Jamaat time | Black, for 8 minutes |
 | 8 minutes after | Adhkar on the top half, today's times on the bottom half, for 1 minute |

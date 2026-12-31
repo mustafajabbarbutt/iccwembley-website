@@ -9,52 +9,24 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="arch" viewBox="0 0 200 128">
-    <path d="M10 128C10 70 52 34 100 12C148 34 190 70 190 128Z" style="fill:var(--glass)"/>
-    <g fill="none" stroke-width="20">
-      <path d="M10 128C10 70 52 34 100 12C148 34 190 70 190 128" stroke="#f0d3bb"/>
-      <path d="M10 128C10 70 52 34 100 12" stroke="#b9521d" stroke-dasharray="7.6 1.4"/>
-      <path d="M190 128C190 70 148 34 100 12" stroke="#b9521d" stroke-dasharray="7.6 1.4"/>
-    </g>
-    <path d="M92 4L100 0L108 4L104 24H96Z" fill="#96400f"/>
-  </symbol>
-  <symbol id="bigarch" viewBox="0 0 200 74">
-    <path d="M7 74C7 40 56 24 100 9C144 24 193 40 193 74Z" fill="#0c1f4c"/>
-    <g fill="none" stroke-width="14">
-      <path d="M7 74C7 40 56 24 100 9C144 24 193 40 193 74" stroke="#f0d3bb"/>
-      <path d="M7 74C7 40 56 24 100 9" stroke="#b9521d" stroke-dasharray="5.2 .9"/>
-      <path d="M193 74C193 40 144 24 100 9" stroke="#b9521d" stroke-dasharray="5.2 .9"/>
-    </g>
-    <path d="M94 3L100 0L106 3L103 18H97Z" fill="#96400f"/>
-  </symbol>
-</svg>
-
 <!-- 1. The normal screen -->
 <main class="screen" id="normal">
   <header class="sign">
     <img src="../images/logo.png" alt="">
     <div>
-      <p class="ar" lang="ar" dir="rtl">المركز الثقافي الإسلامي</p>
       <h1>Islamic Cultural Centre Wembley</h1>
       <p class="date" id="date"></p>
+      <p class="date" id="hijri"></p>
     </div>
     <p class="clock" id="clock"></p>
   </header>
-  <section class="wall">
+  <p class="next"><span id="next-l"></span> <strong id="next-t"></strong></p>
+  <section class="board">
     <p class="missing" id="missing" hidden>Today's prayer times have not been added yet. Please ask at the office.</p>
-    <!-- Upright TVs only: one big arch over all five prayers -->
-    <div class="crown" id="crown">
-      <svg viewBox="0 0 200 74"><use href="#bigarch"/></svg>
-      <p><span id="crown-l"></span><strong id="crown-t"></strong></p>
-      <div class="heads"><span>Prayer</span><span>Begins</span><span>Jamaat</span></div>
-    </div>
-    <ol class="wins" id="wins"></ol>
+    <p class="heads" id="heads"><span></span><span>Begins</span><span>Jamaat</span></p>
+    <ol class="rows" id="rows"></ol>
   </section>
-  <footer class="sill">
-    <dl id="facts"></dl>
-    <p class="notice" id="notice"></p>
-  </footer>
+  <footer class="foot" id="foot"></footer>
 </main>
 
 <!-- Posters take turns with the normal screen -->

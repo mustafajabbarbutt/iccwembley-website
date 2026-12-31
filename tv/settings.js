@@ -35,14 +35,11 @@ const SETTINGS = {
     { file: 'tafseer-poster.png' },
   ],
 
-  // Notices along the bottom, shown in turn.
-  // Add  day: 'Monday'  to show a notice on that day only.
+  // Extra notices for the line along the bottom, shown in turn with sunrise, Jumu'ah and jamaat changes.
+  // Keep them short so they fit on one line. Leave the list empty to keep the screen simple.
+  // Add  day: 'Monday'  to show a notice on that day only. For example:
+  //   { text: 'Please park considerately' },
+  //   { text: 'Tajweed for Adults, today after Asr', day: 'Monday' },
   noticeSeconds: 12,
-  notices: [
-    { text: 'Please park considerately and do not block our neighbours’ driveways' },
-    { text: 'Donate online at iccwembley.co.uk' },
-    { text: 'Tajweed for Adults, today after Asr', day: 'Monday' },
-    { text: 'Quran Tafseer, today after Asr', day: 'Tuesday' },
-    { text: 'Youth Activities, today 7:00 to 9:00 pm, ages 11 and over', day: 'Saturday' },
-  ],
+  notices: [],
 };
