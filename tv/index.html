@@ -19,6 +19,15 @@
     </g>
     <path d="M92 4L100 0L108 4L104 24H96Z" fill="#96400f"/>
   </symbol>
+  <symbol id="bigarch" viewBox="0 0 200 74">
+    <path d="M7 74C7 40 56 24 100 9C144 24 193 40 193 74Z" fill="#0c1f4c"/>
+    <g fill="none" stroke-width="14">
+      <path d="M7 74C7 40 56 24 100 9C144 24 193 40 193 74" stroke="#f0d3bb"/>
+      <path d="M7 74C7 40 56 24 100 9" stroke="#b9521d" stroke-dasharray="5.2 .9"/>
+      <path d="M193 74C193 40 144 24 100 9" stroke="#b9521d" stroke-dasharray="5.2 .9"/>
+    </g>
+    <path d="M94 3L100 0L106 3L103 18H97Z" fill="#96400f"/>
+  </symbol>
 </svg>
 
 <!-- 1. The normal screen -->
@@ -34,6 +43,12 @@
   </header>
   <section class="wall">
     <p class="missing" id="missing" hidden>Today's prayer times have not been added yet. Please ask at the office.</p>
+    <!-- Upright TVs only: one big arch over all five prayers -->
+    <div class="crown" id="crown">
+      <svg viewBox="0 0 200 74"><use href="#bigarch"/></svg>
+      <p><span id="crown-l"></span><strong id="crown-t"></strong></p>
+      <div class="heads"><span id="crown-day"></span><span>Begins</span><span>Jamaat</span></div>
+    </div>
     <ol class="wins" id="wins"></ol>
   </section>
   <footer class="sill">

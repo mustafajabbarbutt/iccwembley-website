@@ -70,16 +70,17 @@ function drawNormal(now) {
   const b = board(now), {e, d} = b, today = entry(now);
   $('date').textContent = now.toLocaleDateString('en-GB', {weekday:'long', day:'numeric', month:'long', year:'numeric'}).replace(',', '') + (today ? ` · ${today.hijri}` : '');
   $('missing').hidden = !!e;
-  $('wins').hidden = $('facts').hidden = !e;
+  $('wins').hidden = $('facts').hidden = $('crown').hidden = !e;
   if (!e) return;
   const lit = nextPrayer(b, now);
+  $('crown-day').textContent = b.later ? 'Tomorrow' : 'Today';
   $('wins').innerHTML = PRAYERS.map(([k, name, ar], i) => {
     const j = jamaats(e, k), jum = k === 'dhuhr' && isJumuah(e, d);
     return `<li class="${i === lit ? 'on' : ''}"><svg viewBox="0 0 200 128"><use href="#arch"/></svg><div class="pane"><div>
       <p class="a" lang="ar" dir="rtl">${jum ? 'جمعة' : ar}</p><p class="n">${jum ? "Jumu'ah" : name}</p>
       <p class="t${j.length > 1 ? ' two' : ''}">${j.map(clock).join(' & ')}</p>
       <p class="l">${b.later ? 'Jamaat tomorrow' : 'Jamaat'}</p>
-      <p class="b">Begins ${clock(begins(e, k))}</p>
+      <p class="b"><span>Begins </span>${clock(begins(e, k))}</p>
       ${i === lit ? '<p class="lay"><span id="lay-l"></span><strong id="lay-t"></strong></p>' : ''}</div></div></li>`;
   }).join('');
 
@@ -99,11 +100,12 @@ function drawSeconds(now) {
 
   const b = board(now);
   if (b.e && $('lay-t')) {
-    const [k] = PRAYERS[nextPrayer(b, now)], off = b.later ? DAY : 0;
+    const i = nextPrayer(b, now), [k, name] = PRAYERS[i], off = b.later ? DAY : 0;
     const start = begins(b.e, k) * 60 + off, j = jamaats(b.e, k).map(m => m * 60 + off).find(t => t > sec);
     const waiting = start > sec && start < j, left = (waiting ? start : j) - sec, p = n => String(n).padStart(2, '0');
     $('lay-l').textContent = waiting ? 'Begins in' : 'Jamaat in';
-    $('lay-t').textContent = `${left >= 3600 ? Math.floor(left / 3600) + ':' + p(Math.floor(left / 60) % 60) : Math.floor(left / 60)}:${p(left % 60)}`;
+    $('crown-l').textContent = `${k === 'dhuhr' && isJumuah(b.e, b.d) ? "Jumu'ah" : name} ${waiting ? 'begins' : 'jamaat'} in`;
+    $('lay-t').textContent = $('crown-t').textContent = `${left >= 3600 ? Math.floor(left / 3600) + ':' + p(Math.floor(left / 60) % 60) : Math.floor(left / 60)}:${p(left % 60)}`;
   }
 
   // Notices: jamaat changes first, then the ones from settings.js
@@ -127,7 +129,7 @@ function drawAdhkar(box, page) {
   box.innerHTML = (page.heading ? `<h2 lang="ar" dir="rtl">${page.heading}</h2>` : '') + page.items.map(i => `<div class="dua${i.wide ? ' wide' : ''}">
     <p class="ar" lang="ar" dir="rtl">${i.ar}${i.count ? `<span class="x">×${i.count}</span>` : ''}</p>
     ${i.tr ? `<p class="tr" dir="ltr">${i.tr}</p>` : ''}${i.en ? `<p class="en" dir="ltr">${i.en}</p>` : ''}${i.ref ? `<p class="ref">${i.ref}</p>` : ''}</div>`).join('');
-  for (let s = 1.2; s > .4; s -= .03) { // the largest size that fits
+  for (let s = 1.6; s > .4; s -= .03) { // the largest size that fits
     box.style.setProperty('--s', s);
     if (box.scrollHeight <= box.clientHeight && box.scrollWidth <= box.clientWidth) break;
   }
@@ -135,9 +137,17 @@ function drawAdhkar(box, page) {
 
 function drawTable(now) {
   const e = entry(now), lit = PRAYERS.findIndex(([k]) => jamaats(e, k).some(m => m * 60 > secs(now)));
+  const title = ([k, name]) => k === 'dhuhr' && isJumuah(e, now) ? "Jumu'ah" : name;
+  if (innerHeight > innerWidth) { // upright TV: one prayer per row
+    $('table').innerHTML = '<tr><th>Today</th><th>Begins</th><th>Jamaat</th></tr>' + PRAYERS.map((p, i) => {
+      const j = jamaats(e, p[0]);
+      return `<tr class="${i === lit ? 'on' : ''}"><th scope="row">${title(p)}</th><td>${clock(begins(e, p[0]))}</td><td class="${j.length > 1 ? 'two' : ''}">${j.map(clock).join(' & ')}</td></tr>`;
+    }).join('');
+    return;
+  }
   const row = (cls, head, tag, cell) => `<tr class="${cls}"><th scope="row">${head}</th>${PRAYERS.map((p, i) => cell(p, i === lit ? 'on' : '')).join('')}</tr>`;
   $('table').innerHTML =
-    row('', 'Today', 'th', ([k, name], on) => `<th class="${on}">${k === 'dhuhr' && isJumuah(e, now) ? "Jumu'ah" : name}</th>`) +
+    row('', 'Today', 'th', (p, on) => `<th class="${on}">${title(p)}</th>`) +
     row('', 'Begins', 'td', ([k], on) => `<td class="${on}">${clock(begins(e, k))}</td>`) +
     row('j', 'Jamaat', 'td', ([k], on) => { const j = jamaats(e, k); return `<td class="${on}${j.length > 1 ? ' two' : ''}">${j.map(clock).join('<br>')}</td>`; });
 }

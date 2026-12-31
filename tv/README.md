@@ -23,6 +23,9 @@ To check a particular moment, add the date and time: `/tv/?at=2027-01-01T13:08:0
 4. Double-click `Install-ICC-TV.bat`. If Windows warns you, choose More info, then Run anyway.
 5. Turn on Do not disturb in Windows so notifications do not appear over the display.
 
+It works on upright and wide TVs and picks the right layout by itself. If an upright TV shows the display
+sideways, set Display orientation to Portrait in Windows (Settings, System, Display).
+
 If the display does not fill the screen, press F11. To close it, press Alt+F4.
 The TV needs internet the first time. After that it keeps a copy and carries on without it.
 
