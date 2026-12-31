@@ -143,7 +143,7 @@ const LEAD = 10; // seconds of the normal screen before the jamaat in ?preview
 function posterNow(now) {
   const iso = [now.getFullYear(), now.getMonth() + 1, now.getDate()].map(n => String(n).padStart(2, '0')).join('-');
   const day = now.toLocaleDateString('en-GB', {weekday:'long'}), sec = secs(now), all = allJamaats(now);
-  const times = SETTINGS.timesMinutes * 60, turn = times + SETTINGS.posterMinutes * 60;
+  const times = SETTINGS.timesMinutes * 60, turn = times + SETTINGS.posterSeconds;
   const list = (SETTINGS.posters ?? []).filter(p => ready.has(p) && (!p.day || p.day === day) && (!p.until || iso <= p.until));
   if (!list.length) return null;
   if (PREVIEW) {

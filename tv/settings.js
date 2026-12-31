@@ -26,7 +26,7 @@ const SETTINGS = {
   // Add  until: '2027-03-31'  to stop showing it after that date.
   // To have no posters at all, leave the list empty:  posters: [],
   timesMinutes: 3,
-  posterMinutes: 1,
+  posterSeconds: 20,
   posterStopMinutes: 5, // only the prayer times are shown for this long before each jamaat
   posters: [
     { file: 'youth-activities-poster.jpg' },
