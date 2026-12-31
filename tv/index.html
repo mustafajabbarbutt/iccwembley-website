@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>ICC Wembley TV display</title>
+<link rel="icon" type="image/png" href="../images/icon-48.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="arch" viewBox="0 0 200 128">
+    <path d="M10 128C10 70 52 34 100 12C148 34 190 70 190 128Z" style="fill:var(--glass)"/>
+    <g fill="none" stroke-width="20">
+      <path d="M10 128C10 70 52 34 100 12C148 34 190 70 190 128" stroke="#f0d3bb"/>
+      <path d="M10 128C10 70 52 34 100 12" stroke="#b9521d" stroke-dasharray="7.6 1.4"/>
+      <path d="M190 128C190 70 148 34 100 12" stroke="#b9521d" stroke-dasharray="7.6 1.4"/>
+    </g>
+    <path d="M92 4L100 0L108 4L104 24H96Z" fill="#96400f"/>
+  </symbol>
+</svg>
+
+<!-- 1. The normal screen -->
+<main class="screen" id="normal">
+  <header class="sign">
+    <img src="../images/logo.png" alt="">
+    <div>
+      <p class="ar" lang="ar" dir="rtl">المركز الثقافي الإسلامي</p>
+      <h1>Islamic Cultural Centre Wembley</h1>
+      <p class="date" id="date"></p>
+    </div>
+    <p class="clock" id="clock"></p>
+  </header>
+  <section class="wall">
+    <p class="missing" id="missing" hidden>Today's prayer times have not been added yet. Please ask at the office.</p>
+    <ol class="wins" id="wins"></ol>
+  </section>
+  <footer class="sill">
+    <dl id="facts"></dl>
+    <p class="notice" id="notice"></p>
+  </footer>
+</main>
+
+<!-- 2. After the prayer: adhkar on the top half, today's times on the bottom half -->
+<main class="screen" id="split" hidden>
+  <section class="adhkar" id="split-top"></section>
+  <section class="times"><table id="table"></table></section>
+</main>
+
+<!-- 3. Adhkar on the whole screen -->
+<main class="screen" id="full" hidden>
+  <section class="adhkar" id="full-page"></section>
+  <footer class="pages" id="pages"></footer>
+</main>
+
+<!-- During the prayer nothing is shown: the page is simply black -->
+
+<p class="preview" id="preview" hidden>Preview</p>
+
+<script src="../prayerData.js"></script>
+<script src="settings.js"></script>
+<script src="adhkar.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+# ICC Wembley TV display
+
+Address: https://www.iccwembley.co.uk/tv/
+
+## What it shows
+
+| When | Screen |
+|---|---|
+| Normally | Clock, dates, start and jamaat times, countdown, sunrise, Jumu'ah, notices |
+| Jamaat time | Black, for 8 minutes |
+| 8 minutes after | Adhkar on the top half, today's times on the bottom half, for 1 minute |
+| 9 minutes after | Adhkar on the full screen, for 3 minutes |
+| 12 minutes after | Back to normal |
+
+To see all of this quickly, open https://www.iccwembley.co.uk/tv/?preview
+To check a particular moment, add the date and time: `/tv/?at=2027-01-01T13:08:00`
+
+## Setting up a TV
+
+1. Close the old timetable program and stop it opening when Windows starts (Task Manager, Startup apps).
+2. Check the Windows clock and time zone are set automatically. The black screen follows this clock.
+3. Copy `setup/Install-ICC-TV.bat` and `setup/Start-ICC-TV.bat` to the TV, in the same folder.
+4. Double-click `Install-ICC-TV.bat`. If Windows warns you, choose More info, then Run anyway.
+5. Turn on Do not disturb in Windows so notifications do not appear over the display.
+
+If the display does not fill the screen, press F11. To close it, press Alt+F4.
+The TV needs internet the first time. After that it keeps a copy and carries on without it.
+
+## Changing things
+
+- **Prayer times**: `prayerData.js`, as for the website. Nothing else to do.
+- **Notices and minutes**: `tv/settings.js`
+- **Adhkar**: `tv/adhkar.js`
+
+The TVs check for changes every 10 minutes and update themselves, never during a prayer.
