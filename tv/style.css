@@ -27,7 +27,8 @@ body{font:500 3rem/1.35 'Hanken Grotesk',system-ui,sans-serif;color:var(--ink);f
 .sign h1{font:600 4rem/1.2 var(--head);color:var(--cobalt)}
 .sign .date{font-size:3.2rem;line-height:1.25;color:var(--soft);white-space:nowrap}
 .clock{font:600 13rem/1 var(--head);color:var(--cobalt);white-space:nowrap;padding-top:2rem}
-.clock small{font-size:.36em;margin-left:.15em}
+.clock small{display:inline-block;font-size:.34em;line-height:1.1;margin-left:.3em;text-align:center}
+.clock b{display:block;font:600 1em/1.1 'Hanken Grotesk',sans-serif;color:var(--brick)}
 .next{display:flex;justify-content:center;align-items:baseline;gap:2.4rem;background:var(--brick);font-size:5rem;line-height:1;font-weight:600;padding:2rem 0 .8rem}
 .next strong{font:600 7.4rem/1 var(--head)}
 .board{grid-row:3;display:grid;grid-template-rows:auto minmax(0,1fr);padding:0 5rem}

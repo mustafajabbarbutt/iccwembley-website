@@ -87,7 +87,7 @@ function drawNormal(now) {
 
 function drawSeconds(now) {
   const h = now.getHours() * 60 + now.getMinutes(), sec = secs(now);
-  $('clock').innerHTML = `${clock(h)}<small>${String(now.getSeconds()).padStart(2, '0')}</small>`;
+  $('clock').innerHTML = `${clock(h)}<small>${String(now.getSeconds()).padStart(2, '0')}<b>${h < 720 ? 'AM' : 'PM'}</b></small>`;
 
   const b = board(now);
   $('next').hidden = !b || b.lit < 0;
@@ -148,7 +148,8 @@ function posterNow(now) {
   if (!list.length) return null;
   if (PREVIEW) {
     const next = all.find(j => j.at > sec), left = next ? next.at - sec - LEAD : 0;
-    return left > 0 ? list[list.length - Math.ceil(left / 5)] : null;
+    const slot = Math.ceil(left / 5); // 5 seconds of prayer times, then 5 of a poster, and so on
+    return left > 0 && slot % 2 ? list[list.length - (slot + 1) / 2] ?? null : null;
   }
   // Prayer times only just before a jamaat, and for one full turn after the adhkar
   if (all.some(j => sec > j.at - SETTINGS.posterStopMinutes * 60 && sec < j.at + black(j.key) + SPLIT + FULL + times)) return null;
@@ -217,7 +218,7 @@ function tick() {
 function jump() {
   const now = london(), next = allJamaats(now).find(j => j.at > secs(now));
   if (!next) return;
-  const lead = LEAD + ready.size * 5;
+  const lead = LEAD + ready.size * 10;
   shift += (next.at - secs(now) - lead) * 1000;
   setTimeout(jump, (lead + black() + SPLIT + FULL + 5) * 1000);
 }
