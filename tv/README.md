@@ -7,6 +7,7 @@ Address: https://www.iccwembley.co.uk/tv/
 | When | Screen |
 |---|---|
 | Normally | Clock, dates, start and jamaat times, countdown, sunrise, Jumu'ah, notices. Once a jamaat has finished, that prayer shows tomorrow's times |
+| Between prayers | Prayer times for 3 minutes, then a full-screen poster for 1 minute, then prayer times, then the next poster. Not in the 5 minutes before a jamaat |
 | Jamaat time | Black, for 8 minutes |
 | 8 minutes after | Adhkar on the top half, today's times on the bottom half, for 1 minute |
 | 9 minutes after | Adhkar on the full screen, for 3 minutes |
@@ -33,6 +34,7 @@ The TV needs internet the first time. After that it keeps a copy and carries on 
 
 - **Prayer times**: `prayerData.js`, as for the website. Nothing else to do.
 - **Notices and minutes**: `tv/settings.js`
+- **Posters**: upload the picture to the website's main folder, then add its file name to the list in `tv/settings.js`
 - **Adhkar**: `tv/adhkar.js`
 
 The TVs check for changes every 10 minutes and update themselves, never during a prayer.

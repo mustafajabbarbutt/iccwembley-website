@@ -128,6 +128,38 @@ function changes(now, b) {
     .map(([k, name]) => `Tomorrow, ${name} jamaat is at ${clock(jamaats(t, k)[0])}`);
 }
 
+// ---------- Posters ----------
+// Load them all at the start, so they are saved on the TV. One that is missing or broken is never shown
+const ready = new Set();
+const posterUrl = p => '../' + encodeURI(p.file);
+for (const p of SETTINGS.posters ?? []) {
+  const img = new Image();
+  img.onload = () => ready.add(p);
+  img.src = posterUrl(p);
+}
+const LEAD = 10; // seconds of the normal screen before the jamaat in ?preview
+
+function posterNow(now) {
+  const iso = [now.getFullYear(), now.getMonth() + 1, now.getDate()].map(n => String(n).padStart(2, '0')).join('-');
+  const day = now.toLocaleDateString('en-GB', {weekday:'long'}), sec = secs(now), all = allJamaats(now);
+  const times = SETTINGS.timesMinutes * 60, turn = times + SETTINGS.posterMinutes * 60;
+  const list = (SETTINGS.posters ?? []).filter(p => ready.has(p) && (!p.day || p.day === day) && (!p.until || iso <= p.until));
+  if (!list.length) return null;
+  if (PREVIEW) {
+    const next = all.find(j => j.at > sec), left = next ? next.at - sec - LEAD : 0;
+    return left > 0 ? list[list.length - Math.ceil(left / 5)] : null;
+  }
+  // Prayer times only just before a jamaat, and for one full turn after the adhkar
+  if (all.some(j => sec > j.at - SETTINGS.posterStopMinutes * 60 && sec < j.at + black(j.key) + SPLIT + FULL + times)) return null;
+  return sec % turn < times ? null : list[Math.floor(sec / turn) % list.length];
+}
+
+function drawPoster(now) {
+  const p = posterNow(now);
+  if (p && $('poster-img').getAttribute('src') !== posterUrl(p)) $('poster-img').src = posterUrl(p);
+  $('poster').hidden = !p;
+}
+
 // ---------- After the prayer ----------
 function drawAdhkar(box, page) {
   box.className = `adhkar${page.columns ? ' cols' : ''}${page.rtl ? ' rtl' : ''}`;
@@ -175,7 +207,8 @@ function tick() {
   if (p.name === 'normal') {
     if (id !== shown || key !== minute) drawNormal(now);
     drawSeconds(now);
-  }
+    drawPoster(now);
+  } else $('poster').hidden = true;
   shown = id; minute = key;
 }
 
@@ -183,10 +216,11 @@ function tick() {
 function jump() {
   const now = london(), next = allJamaats(now).find(j => j.at > secs(now));
   if (!next) return;
-  shift += (next.at - secs(now) - 10) * 1000;
-  setTimeout(jump, (10 + black() + SPLIT + FULL + 5) * 1000);
+  const lead = LEAD + ready.size * 5;
+  shift += (next.at - secs(now) - lead) * 1000;
+  setTimeout(jump, (lead + black() + SPLIT + FULL + 5) * 1000);
 }
-if (PREVIEW) { $('preview').hidden = false; jump(); }
+if (PREVIEW) { $('preview').hidden = false; addEventListener('load', jump); }
 
 // ---------- Keeping itself up to date ----------
 const FILES = ['./', 'style.css', 'settings.js', 'adhkar.js', 'app.js', '../prayerData.js'];

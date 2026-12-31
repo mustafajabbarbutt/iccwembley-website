@@ -19,6 +19,22 @@ const SETTINGS = {
   beforeJamaatMinutes: 3,
   beforeJamaat: 'Please switch your phone to silent',
 
+  // Posters: the prayer times show, then one poster, then the prayer times, then the next poster, and so on.
+  // To add one, upload the picture (JPG or PNG, not PDF) to the website's main folder, where the
+  // other posters are, and add a line here with its exact file name.
+  // Add  day: 'Saturday'      to show it on that day only.
+  // Add  until: '2027-03-31'  to stop showing it after that date.
+  // To have no posters at all, leave the list empty:  posters: [],
+  timesMinutes: 3,
+  posterMinutes: 1,
+  posterStopMinutes: 5, // only the prayer times are shown for this long before each jamaat
+  posters: [
+    { file: 'youth-activities-poster.jpg' },
+    { file: 'physiotherapy-clinic-poster.png' },
+    { file: 'tajweed-poster.png' },
+    { file: 'tafseer-poster.png' },
+  ],
+
   // Notices along the bottom, shown in turn.
   // Add  day: 'Monday'  to show a notice on that day only.
   noticeSeconds: 12,
