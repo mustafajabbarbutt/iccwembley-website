@@ -22,18 +22,18 @@ body{font:500 3rem/1.35 'Hanken Grotesk',system-ui,sans-serif;color:var(--ink);f
 
 /* ---------- Normal screen: the prayer times get nearly all of the space ---------- */
 #normal{display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;background:var(--night);color:#fff}
-.sign{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:3rem;align-items:center;padding:1.4rem 5rem;background:#fff;border-bottom:.8rem solid var(--brick)}
+.sign{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:3rem;align-items:center;padding:1.4rem 5rem;background:#fff}
 .sign img{width:13rem;height:auto}
 .sign h1{font:600 4rem/1.2 var(--head);color:var(--cobalt)}
 .sign .date{font-size:3.2rem;line-height:1.25;color:var(--soft);white-space:nowrap}
 .clock{font:600 13rem/1 var(--head);color:var(--cobalt);white-space:nowrap;padding-top:2rem}
 .clock small{font-size:.36em;margin-left:.15em}
-.next{display:flex;justify-content:center;align-items:baseline;gap:2.4rem;font-size:5rem;font-weight:600;padding-top:1.6rem;min-height:9rem}
-.next strong{font:600 7.4rem/1 var(--head);color:var(--lamp)}
-.board{display:grid;grid-template-rows:auto minmax(0,1fr);padding:0 5rem}
+.next{display:flex;justify-content:center;align-items:baseline;gap:2.4rem;background:var(--brick);font-size:5rem;line-height:1;font-weight:600;padding:2rem 0 .8rem}
+.next strong{font:600 7.4rem/1 var(--head)}
+.board{grid-row:3;display:grid;grid-template-rows:auto minmax(0,1fr);padding:0 5rem}
 .missing{align-self:start;background:var(--lamp);color:#2b1a05;padding:3rem 4rem;font-size:4.4rem;font-weight:600;text-align:center;border-radius:.8rem;margin-top:12rem}
 .heads{display:none}
-.rows{grid-row:2;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2rem;padding:1rem 0 2rem}
+.rows{grid-row:2;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2rem;padding:2rem 0}
 .rows li{display:grid;grid-template-rows:auto 1fr auto;text-align:center;background:#1a3169;border-radius:1rem;padding:3rem 0}
 .n{font:600 6.4rem/1.1 var(--head)}
 .n small{display:block;height:3.6rem;font:600 3rem/1.2 'Hanken Grotesk',sans-serif;color:#a9d9e2}
@@ -43,7 +43,7 @@ body{font:500 3rem/1.35 'Hanken Grotesk',system-ui,sans-serif;color:var(--ink);f
 .rows .on{background:var(--lamp)}
 .rows .on,.rows .on .b{color:#2b1a05}
 .rows .on small{color:#7d3410}
-.foot{background:var(--cobalt);font-size:4rem;line-height:1.2;font-weight:600;text-align:center;padding:1.6rem 4rem;min-height:8rem}
+.foot{grid-row:4;background:var(--cobalt);font-size:4rem;line-height:1.2;font-weight:600;text-align:center;padding:1.6rem 4rem;min-height:8rem}
 
 /* ---------- Posters ---------- */
 #poster{background:var(--night)}
@@ -95,12 +95,12 @@ table .on{background:var(--lamp);color:#2b1a05;border-color:#e0ac45}
   .sign h1{font-size:3.6rem;line-height:1.05;max-width:32rem;margin-bottom:.4rem}
   .sign .date{font-size:2.8rem}
   .clock{font-size:14rem}
-  .next{font-size:5rem;padding-top:3rem;min-height:12rem}
-  .next strong{font-size:8.4rem}
+  .next{font-size:5.4rem;padding:2.8rem 0 1.2rem}
+  .next strong{font-size:9rem}
 
   .board{padding:0}
   .heads,.rows li{display:grid;grid-template-columns:minmax(0,33fr) minmax(0,25fr) minmax(0,42fr);grid-template-rows:none;align-items:center;text-align:center;padding:0 3rem 0 4rem}
-  .heads{font-size:3.8rem;font-weight:600;color:#c9d6ee;padding-bottom:.6rem}
+  .heads{font-size:3.8rem;font-weight:600;color:#c9d6ee;padding-top:1.4rem;padding-bottom:1rem}
   .rows{grid-template-columns:none;grid-template-rows:repeat(5,minmax(0,1fr));gap:0;padding:0}
   .rows li{background:none;border-radius:0;border-top:2px solid #2a4480}
   .rows .on{background:var(--lamp)}

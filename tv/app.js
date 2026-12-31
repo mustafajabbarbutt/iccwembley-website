@@ -90,7 +90,7 @@ function drawSeconds(now) {
   $('clock').innerHTML = `${clock(h)}<small>${String(now.getSeconds()).padStart(2, '0')}</small>`;
 
   const b = board(now);
-  $('next-l').textContent = $('next-t').textContent = '';
+  $('next').hidden = !b || b.lit < 0;
   if (b && b.lit >= 0) {
     const {name, start: begin, jamaat, later} = b.rows[b.lit], off = later ? DAY : 0;
     const start = begin * 60 + off, j = jamaat.map(m => m * 60 + off).find(t => t > sec);
