@@ -75,7 +75,7 @@ a{color:inherit}
 .on .arch,.on .pane{--glass:var(--lamp)}
 .on .pane,.on .pane .l,.on .pane .b{color:#2b1a05}
 .on .pane .a{color:#7d3410}
-.crown{display:none}
+.crown,.lay{display:none}
 .sill{background:var(--cobalt);color:#fff;padding:22px var(--side)}
 .sill .in{display:flex;flex-wrap:wrap;gap:16px 44px;align-items:center}
 .fact dt{font-size:15px;color:#cfdcf5}
@@ -199,6 +199,12 @@ footer a{display:inline-block;padding:9px 0}
   .pane .t.two br{display:none}
   .pane .l{grid-area:l;justify-self:end}
   .pane .b{grid-area:b;margin:0}
+  /* countdown inside the highlighted prayer */
+  .lay:not([hidden]){grid-column:1/-1;width:100%;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;margin-top:9px;padding-top:9px;border-top:1px solid #d9a045;color:#2b1a05}
+  .lay span{font-weight:600}
+  .lay strong{font:600 29px/1 var(--head);font-variant-numeric:lining-nums tabular-nums;color:#8f3a10}
+  .lay>i{display:block;width:100%;height:12px;margin:9px 0 3px;background:#eab95c;overflow:hidden}
+  .lay>i>i{display:block;height:100%;background:repeating-linear-gradient(90deg,var(--brick) 0 15px,var(--mortar) 15px 17px)}
   .sill .go{margin-left:0;width:100%}
   .sill .go a{flex:1 1 auto;justify-content:center}
   .isha .in,.welcome,.live .in,.give .in,.contact .in,.serv ul{grid-template-columns:minmax(0,1fr)}

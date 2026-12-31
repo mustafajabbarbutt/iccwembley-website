@@ -224,7 +224,7 @@ function render(now) {
       <span class="a" lang="ar" dir="rtl">${jum ? 'جمعة' : ar}</span><span class="n">${jum ? "Jumu'ah" : name}</span>
       <span class="t${j.length > 1 ? ' two' : ''}">${j.length > 1 ? j.map(clock).join(' &amp;<br> ') : j.length ? full(j[0]) : '–'}</span>
       <span class="l">${later ? 'Jamaat tomorrow' : 'Jamaat'}</span>
-      <span class="b">${s == null ? '' : `Begins ${clock(s)} ${ampm(s)}`}</span></div></div></li>`;
+      <span class="b">${s == null ? '' : `Begins ${clock(s)} ${ampm(s)}`}</span>${today && i === lit ? '<div class="lay" id="lay" hidden><span id="lay-l"></span><strong id="lay-t" role="timer" aria-live="off"></strong><i><i id="lay-b"></i></i></div>' : ''}</div></div></li>`;
   }).join('');
 
   // Sunrise, Ishraq (15 minutes after sunrise) and the makrooh time between them
@@ -283,6 +283,30 @@ function countdown(now) {
   $('next-time').textContent = `${Math.floor(left / 3600)}:${p(Math.floor(left / 60) % 60)}:${p(left % 60)}`;
 }
 
+// Phones: the highlighted prayer counts down, and a course of bricks is laid as it gets closer
+function bricks(now) {
+  if (!$('lay')) return;
+  const today = entry(now), tomorrow = entry(plus(now, 1));
+  const sec = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
+  const list = [];
+  const add = (e, d, off) => PRAYERS.forEach(([k]) => {
+    const j = times(e[k + 'Jamaat']), s = times(e[k])[0], jum = k === 'dhuhr' && isJumuah(e, d);
+    if (s !== j[0]) list.push([s + off, 'Begins in']);
+    j.forEach((t, i) => list.push([t + off, jum ? `${i ? 'Second' : 'First'} jamaat in` : 'Jamaat in']));
+  });
+  const y = plus(now, -1), yes = entry(y);
+  if (yes) add(yes, y, -1440);
+  add(today, now, 0);
+  if (tomorrow) add(tomorrow, plus(now, 1), 1440);
+  const n = list.findIndex(x => x[0] * 60 > sec);
+  $('lay').hidden = n < 0;
+  if (n < 0) return;
+  const end = list[n][0] * 60, start = n ? list[n - 1][0] * 60 : 0, left = end - sec, p = v => String(v).padStart(2, '0');
+  $('lay-l').textContent = list[n][1];
+  $('lay-t').textContent = `${Math.floor(left / 3600)}:${p(Math.floor(left / 60) % 60)}:${p(left % 60)}`;
+  $('lay-b').style.width = `${(sec - start) / (end - start) * 100}%`;
+}
+
 // Offer this month's PDF only if the file has been uploaded
 async function pdf(now) {
   const m = MONTHS[now.getMonth()], y = now.getFullYear();
@@ -304,6 +328,7 @@ function tick() {
   const key = now.toDateString() + now.getHours() + ':' + now.getMinutes();
   if (key !== minute) { minute = key; render(now); }
   countdown(now);
+  bricks(now);
 }
 tick();
 setInterval(tick, 1000);
