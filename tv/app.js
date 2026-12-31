@@ -57,39 +57,42 @@ function phase(now) {
   return {name: 'normal'};
 }
 
-// The day on the board: today's, until the screens after the last jamaat are finished
+// The five prayers on the normal screen. Once a prayer's jamaat has finished it shows tomorrow's times.
+// lit is the next prayer: after Isha that is tomorrow's Fajr
 function board(now) {
-  const today = entry(now), tom = plus(now, 1), sec = secs(now);
-  const left = allJamaats(now).some(j => j.day === 0 && j.at + black(j.key) + SPLIT + FULL > sec);
-  return today && !left && entry(tom) ? {e: entry(tom), d: tom, later: true} : {e: today, d: now, later: false};
+  const today = entry(now), tom = plus(now, 1), tomorrow = entry(tom), sec = secs(now);
+  if (!today) return null;
+  const done = k => jamaats(today, k).every(m => m * 60 <= sec);
+  const rows = PRAYERS.map(([k, name, ar]) => {
+    const later = done(k) && !!tomorrow, e = later ? tomorrow : today, jum = k === 'dhuhr' && isJumuah(e, later ? tom : now);
+    return {k, later, name: jum ? "Jumu'ah" : name, ar: jum ? 'جمعة' : ar, start: begins(e, k), jamaat: jamaats(e, k)};
+  });
+  const next = PRAYERS.findIndex(([k]) => !done(k));
+  return {rows, lit: next < 0 && tomorrow ? 0 : next};
 }
-const nextPrayer = (b, now) => b.later ? 0 : PRAYERS.findIndex(([k]) => jamaats(b.e, k).some(m => m * 60 > secs(now)));
 
 // ---------- Normal screen ----------
 function drawNormal(now) {
-  const b = board(now), {e, d} = b, today = entry(now);
+  const b = board(now), today = entry(now), tomorrow = entry(plus(now, 1));
   $('date').textContent = now.toLocaleDateString('en-GB', {weekday:'long', day:'numeric', month:'long', year:'numeric'}).replace(',', '') + (today ? ` · ${today.hijri}` : '');
-  $('missing').hidden = !!e;
-  $('wins').hidden = $('facts').hidden = $('crown').hidden = !e;
-  if (!e) return;
-  const lit = nextPrayer(b, now);
-  $('crown-day').textContent = b.later ? 'Tomorrow' : 'Today';
-  $('wins').innerHTML = PRAYERS.map(([k, name, ar], i) => {
-    const j = jamaats(e, k), jum = k === 'dhuhr' && isJumuah(e, d);
-    return `<li class="${i === lit ? 'on' : ''}"><svg viewBox="0 0 200 128"><use href="#arch"/></svg><div class="pane"><div>
-      <p class="a" lang="ar" dir="rtl">${jum ? 'جمعة' : ar}</p><p class="n">${jum ? "Jumu'ah" : name}</p>
-      <p class="t${j.length > 1 ? ' two' : ''}">${j.map(clock).join(' & ')}</p>
-      <p class="l">${b.later ? 'Jamaat tomorrow' : 'Jamaat'}</p>
-      <p class="b"><span>Begins </span>${clock(begins(e, k))}</p>
-      ${i === lit ? '<p class="lay"><span id="lay-l"></span><strong id="lay-t"></strong></p>' : ''}</div></div></li>`;
-  }).join('');
+  $('missing').hidden = !!b;
+  $('wins').hidden = $('facts').hidden = $('crown').hidden = !b;
+  if (!b) return;
+  $('wins').innerHTML = b.rows.map((p, i) => `<li class="${i === b.lit ? 'on' : ''}"><svg viewBox="0 0 200 128"><use href="#arch"/></svg><div class="pane"><div>
+      <p class="a" lang="ar" dir="rtl">${p.ar}</p><p class="n">${p.name}${p.later ? '<small>Tomorrow</small>' : ''}</p>
+      <p class="t${p.jamaat.length > 1 ? ' two' : ''}">${p.jamaat.map(clock).join(' & ')}</p>
+      <p class="l">${p.later ? 'Jamaat tomorrow' : 'Jamaat'}</p>
+      <p class="b"><span>Begins </span>${clock(p.start)}</p>
+      ${i === b.lit ? '<p class="lay"><span id="lay-l"></span><strong id="lay-t"></strong></p>' : ''}</div></div></li>`).join('');
 
-  const rise = times(e.sunrise)[0], facts = [[b.later ? 'Sunrise tomorrow' : 'Sunrise', clock(rise)], ['Ishraq', clock(rise + 15)]];
-  for (let n = 0; n < 8; n++) { // the next Jumu'ah, unless it is already on the board
-    const f = plus(d, n), x = entry(f);
+  // Sunrise and Ishraq move on to tomorrow once Ishraq has begun
+  const gone = tomorrow && secs(now) >= (times(today.sunrise)[0] + 15) * 60, rise = times((gone ? tomorrow : today).sunrise)[0];
+  const facts = [[gone ? 'Sunrise tomorrow' : 'Sunrise', clock(rise)], ['Ishraq', clock(rise + 15)]];
+  for (let n = b.rows[1].later ? 2 : 1; n < 9; n++) { // the next Jumu'ah that is not already on the board
+    const f = plus(now, n), x = entry(f);
     if (!x || !isJumuah(x, f)) continue;
-    if (n) facts.push([`Jumu'ah, ${f.toLocaleDateString('en-GB', {weekday:'short', day:'numeric', month:'short'}).replace(',', '')}`, jamaats(x, 'dhuhr').map(clock).join(' & ')]);
-    if (n) break;
+    facts.push([`Jumu'ah, ${f.toLocaleDateString('en-GB', {weekday:'short', day:'numeric', month:'short'}).replace(',', '')}`, jamaats(x, 'dhuhr').map(clock).join(' & ')]);
+    break;
   }
   $('facts').innerHTML = facts.map(([a, x]) => `<div><dt>${a}</dt><dd>${x}</dd></div>`).join('');
 }
@@ -99,12 +102,13 @@ function drawSeconds(now) {
   $('clock').innerHTML = `${clock(h)}<small>${String(now.getSeconds()).padStart(2, '0')}</small>`;
 
   const b = board(now);
-  if (b.e && $('lay-t')) {
-    const i = nextPrayer(b, now), [k, name] = PRAYERS[i], off = b.later ? DAY : 0;
-    const start = begins(b.e, k) * 60 + off, j = jamaats(b.e, k).map(m => m * 60 + off).find(t => t > sec);
+  $('crown-l').textContent = $('crown-t').textContent = '';
+  if (b && $('lay-t')) {
+    const {name, start: begin, jamaat, later} = b.rows[b.lit], off = later ? DAY : 0;
+    const start = begin * 60 + off, j = jamaat.map(m => m * 60 + off).find(t => t > sec);
     const waiting = start > sec && start < j, left = (waiting ? start : j) - sec, p = n => String(n).padStart(2, '0');
     $('lay-l').textContent = waiting ? 'Begins in' : 'Jamaat in';
-    $('crown-l').textContent = `${k === 'dhuhr' && isJumuah(b.e, b.d) ? "Jumu'ah" : name} ${waiting ? 'begins' : 'jamaat'} in`;
+    $('crown-l').textContent = `${name} ${waiting ? 'begins' : 'jamaat'} in`;
     $('lay-t').textContent = $('crown-t').textContent = `${left >= 3600 ? Math.floor(left / 3600) + ':' + p(Math.floor(left / 60) % 60) : Math.floor(left / 60)}:${p(left % 60)}`;
   }
 
@@ -115,11 +119,12 @@ function drawSeconds(now) {
   if ($('notice').textContent !== text) $('notice').textContent = text;
 }
 
-// "Tomorrow, Isha jamaat is at 7:30". Maghrib moves daily and Jumu'ah has its own times, so not those
+// "Tomorrow, Isha jamaat is at 7:30". Maghrib moves daily and Jumu'ah has its own times, so not those,
+// nor prayers already showing tomorrow's time
 function changes(now, b) {
   const a = entry(now), tom = plus(now, 1), t = entry(tom);
-  if (!a || !t || b.later) return [];
-  return PRAYERS.filter(([k]) => k !== 'maghrib' && !(k === 'dhuhr' && (isJumuah(a, now) || isJumuah(t, tom))) && jamaats(a, k)[0] !== jamaats(t, k)[0])
+  if (!a || !t) return [];
+  return PRAYERS.filter(([k], i) => !b.rows[i].later && k !== 'maghrib' && !(k === 'dhuhr' && (isJumuah(a, now) || isJumuah(t, tom))) && jamaats(a, k)[0] !== jamaats(t, k)[0])
     .map(([k, name]) => `Tomorrow, ${name} jamaat is at ${clock(jamaats(t, k)[0])}`);
 }
 

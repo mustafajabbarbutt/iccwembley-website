@@ -40,6 +40,7 @@ body{font:500 3rem/1.35 'Hanken Grotesk',system-ui,sans-serif;color:var(--ink);f
 .pane>div{margin-top:-7.4rem;position:relative}
 .wins .a{font:600 4rem/1.3 var(--head);color:#a9d9e2}
 .wins .n{font:600 5.2rem/1.1 var(--head)}
+.wins .n small{display:none}
 .wins .t{font:600 11rem/1 var(--head);margin-top:2.4rem;white-space:nowrap}
 .wins .t.two{font-size:5.3rem;line-height:11rem}
 .wins .l{font-size:2.8rem;color:#c9d6ee;margin-top:-1.4rem}
@@ -123,6 +124,8 @@ table .on{background:var(--lamp);color:#2b1a05;border-color:#e0ac45}
   .pane{padding:0;height:100%;background:var(--glass)}
   .pane>div{margin:0;height:100%}
   .wins .n{font-size:6.2rem;grid-area:1/1;padding-top:.8rem}
+  .wins .n small{display:block;font:600 2.8rem/1 'Hanken Grotesk',sans-serif;color:#a9d9e2;margin-top:.2rem}
+  .wins .on .n small{color:#7d3410}
   .wins .b{font:600 6.2rem/1 var(--head);grid-area:1/2;margin:0;padding-top:1rem}
   .wins .t{font-size:10rem;grid-area:1/3;margin:0;padding-top:1.4rem}
   .wins .t.two{font-size:6rem;line-height:1;padding-top:1rem}

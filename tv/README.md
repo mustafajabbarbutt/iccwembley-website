@@ -6,7 +6,7 @@ Address: https://www.iccwembley.co.uk/tv/
 
 | When | Screen |
 |---|---|
-| Normally | Clock, dates, start and jamaat times, countdown, sunrise, Jumu'ah, notices |
+| Normally | Clock, dates, start and jamaat times, countdown, sunrise, Jumu'ah, notices. Once a jamaat has finished, that prayer shows tomorrow's times |
 | Jamaat time | Black, for 8 minutes |
 | 8 minutes after | Adhkar on the top half, today's times on the bottom half, for 1 minute |
 | 9 minutes after | Adhkar on the full screen, for 3 minutes |
