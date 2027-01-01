@@ -23,7 +23,7 @@ const SETTINGS = {
   // Add  day: 'Saturday'      to show it on that day only.
   // Add  until: '2027-03-31'  to stop showing it after that date.
   // To have no posters at all, leave the list empty:  posters: [],
-  // The courtyard TV shows only the posters, one after another, for posterSeconds each.
+  // The courtyard TV takes the same turns, but never goes black and never shows the adhkar.
   timesMinutes: 2,
   posterSeconds: 20,
   posterStopMinutes: 5, // only the prayer times are shown for this long before each jamaat

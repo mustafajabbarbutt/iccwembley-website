@@ -1,6 +1,6 @@
 @echo off
 rem Opens the ICC Wembley TV display full screen, in Chrome if it is installed, otherwise in Edge.
-rem "Start-ICC-TV.bat courtyard" opens the courtyard version, which shows only the posters.
+rem "Start-ICC-TV.bat courtyard" opens the courtyard version, with the timetable and posters but no adhkar.
 setlocal
 set "PAGE=https://www.iccwembley.co.uk/tv/"
 if /i "%~1"=="courtyard" set "PAGE=%PAGE%?courtyard"

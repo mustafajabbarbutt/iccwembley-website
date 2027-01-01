@@ -6,7 +6,7 @@ const PRAYERS = [['fajr','Fajr'],['dhuhr','Dhuhr'],['asr','Asr'],['maghrib','Mag
 const DATA = typeof prayerData === 'undefined' ? {} : prayerData;
 const query = new URLSearchParams(location.search);
 const PREVIEW = query.has('preview');
-const COURTYARD = query.has('courtyard'); // posters only: no black screen, no adhkar, no full timetable
+const COURTYARD = query.has('courtyard'); // the timetable and posters only: no black screen, no adhkar
 const DAY = 86400;
 
 // ---------- Clock ----------
@@ -42,11 +42,10 @@ function allJamaats(now) {
 }
 
 // ---------- Which screen should be showing ----------
-const black = k => PREVIEW ? 10 : (SETTINGS.blackMinutes[k] ?? 8) * 60;
-const AFTER = PREVIEW ? 30 : SETTINGS.adhkarMinutes * 60;
+const black = k => COURTYARD ? 0 : PREVIEW ? 10 : (SETTINGS.blackMinutes[k] ?? 8) * 60;
+const AFTER = COURTYARD ? 0 : PREVIEW ? 30 : SETTINGS.adhkarMinutes * 60;
 
 function phase(now) {
-  if (COURTYARD) return {name: 'normal'};
   const sec = secs(now), last = allJamaats(now).filter(j => j.at <= sec).pop();
   if (!last) return {name: 'normal'};
   const t = sec - last.at;
@@ -152,7 +151,6 @@ function posterNow(now) {
   const times = SETTINGS.timesMinutes * 60, turn = times + SETTINGS.posterSeconds;
   const list = (SETTINGS.posters ?? []).filter(p => ready.has(p) && (!p.day || p.day === day) && (!p.until || iso <= p.until));
   if (!list.length) return null;
-  if (COURTYARD) return list[Math.floor(sec / (PREVIEW ? 5 : SETTINGS.posterSeconds)) % list.length];
   if (PREVIEW) {
     const next = all.find(j => j.at > sec), left = next ? next.at - sec - LEAD : 0;
     const slot = Math.ceil(left / 5); // 5 seconds of prayer times, then 5 of a poster, and so on
@@ -160,7 +158,7 @@ function posterNow(now) {
   }
   // Only the prayer times are shown just before a jamaat
   if (all.some(j => j.at > sec && j.at - sec < SETTINGS.posterStopMinutes * 60)) return null;
-  // Counted from the end of the last adhkar, so that the full timetable always comes first
+  // Counted from the end of the last adhkar (in the courtyard, from the jamaat), so that the full timetable always comes first
   const last = all.filter(j => j.at <= sec).pop(), t = last ? sec - last.at - black(last.key) - AFTER : sec;
   return t < 0 || t % turn < times ? null : list[Math.floor(t / turn) % list.length];
 }
@@ -212,7 +210,7 @@ function jump() {
   shift += (next.at - secs(now) - lead) * 1000;
   setTimeout(jump, (lead + black() + AFTER + 5) * 1000);
 }
-if (PREVIEW) { $('preview').hidden = false; if (!COURTYARD) addEventListener('load', jump); }
+if (PREVIEW) { $('preview').hidden = false; addEventListener('load', jump); }
 
 // ---------- Keeping itself up to date ----------
 const FILES = ['./', 'style.css', 'settings.js', 'adhkar.js', 'app.js', '../prayerData.js'];

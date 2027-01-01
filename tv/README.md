@@ -14,8 +14,8 @@ Address: https://www.iccwembley.co.uk/tv/
 
 On Fridays the black screen lasts 15 minutes from each khutbah time, so the adhkar come 8 minutes later than on other days.
 
-**Courtyard TV**: https://www.iccwembley.co.uk/tv/?courtyard shows only the posters, one after another, with the
-prayer times in the last quarter. It never goes black and never shows the adhkar.
+**Courtyard TV**: https://www.iccwembley.co.uk/tv/?courtyard takes the same turns between the full timetable and the
+posters, but never goes black and never shows the adhkar. To see it quickly, open https://www.iccwembley.co.uk/tv/?courtyard&preview
 
 To see all of this quickly, open https://www.iccwembley.co.uk/tv/?preview
 To check a particular moment, add the date and time: `/tv/?at=2027-01-01T13:08:00`

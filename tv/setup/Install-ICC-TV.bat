@@ -6,7 +6,7 @@ set "DIR=%LOCALAPPDATA%\ICC-TV"
 set "SCREEN=hall"
 echo Which TV is this?
 echo   1 = Prayer hall
-echo   2 = Courtyard, posters only
+echo   2 = Courtyard, timetable and posters, no adhkar
 choice /c 12 /n /m "Press 1 or 2: "
 if errorlevel 2 set "SCREEN=courtyard"
 if not exist "%DIR%" mkdir "%DIR%"
