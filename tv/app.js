@@ -6,6 +6,7 @@ const PRAYERS = [['fajr','Fajr'],['dhuhr','Dhuhr'],['asr','Asr'],['maghrib','Mag
 const DATA = typeof prayerData === 'undefined' ? {} : prayerData;
 const query = new URLSearchParams(location.search);
 const PREVIEW = query.has('preview');
+const COURTYARD = query.has('courtyard'); // posters only: no black screen, no adhkar, no full timetable
 const DAY = 86400;
 
 // ---------- Clock ----------
@@ -46,6 +47,7 @@ const SPLIT = PREVIEW ? 15 : SETTINGS.splitMinutes * 60;
 const FULL = PREVIEW ? ADHKAR.full.length * 8 : SETTINGS.fullMinutes * 60;
 
 function phase(now) {
+  if (COURTYARD) return {name: 'normal'};
   const sec = secs(now), last = allJamaats(now).filter(j => j.at <= sec).pop();
   if (!last) return {name: 'normal'};
   let t = sec - last.at;
@@ -95,7 +97,7 @@ function drawSeconds(now) {
     const {name, start: begin, jamaat, later} = b.rows[b.lit], off = later ? DAY : 0;
     const start = begin * 60 + off, j = jamaat.map(m => m * 60 + off).find(t => t > sec);
     const waiting = start > sec && start < j, left = (waiting ? start : j) - sec, p = n => String(n).padStart(2, '0');
-    $('next-l').textContent = `${name} ${waiting ? 'begins' : 'jamaat'} in`;
+    $('next-l').textContent = `${name} ${waiting ? 'begins' : name === "Jumu'ah" ? 'khutbah' : 'jamaat'} in`;
     $('next-t').textContent = `${left >= 3600 ? Math.floor(left / 3600) + ':' + p(Math.floor(left / 60) % 60) : Math.floor(left / 60)}:${p(left % 60)}`;
   }
 
@@ -146,6 +148,7 @@ function posterNow(now) {
   const times = SETTINGS.timesMinutes * 60, turn = times + SETTINGS.posterSeconds;
   const list = (SETTINGS.posters ?? []).filter(p => ready.has(p) && (!p.day || p.day === day) && (!p.until || iso <= p.until));
   if (!list.length) return null;
+  if (COURTYARD) return list[Math.floor(sec / (PREVIEW ? 5 : SETTINGS.posterSeconds)) % list.length];
   if (PREVIEW) {
     const next = all.find(j => j.at > sec), left = next ? next.at - sec - LEAD : 0;
     const slot = Math.ceil(left / 5); // 5 seconds of prayer times, then 5 of a poster, and so on
@@ -158,7 +161,10 @@ function posterNow(now) {
 
 function drawPoster(now) {
   const p = posterNow(now);
-  if (p && $('poster-img').getAttribute('src') !== posterUrl(p)) $('poster-img').src = posterUrl(p);
+  if (p && $('poster-img').getAttribute('src') !== posterUrl(p)) {
+    $('poster-img').src = posterUrl(p);
+    $('poster-img').animate([{opacity: 0}, {opacity: 1}], 1200);
+  }
   const b = p && board(now);
   const html = !b ? '' : b.rows.map((r, i) => `<li class="${i === b.lit ? 'on' : ''}"><p class="n">${r.name}<small>${r.later ? 'Tomorrow' : ''}</small></p>
     <p class="t${r.jamaat.length > 1 ? ' two' : ''}">${r.jamaat.map(clock).join('<br>')}</p><p class="b">Begins ${clock(r.start)}</p></li>`).join('');
@@ -226,7 +232,7 @@ function jump() {
   shift += (next.at - secs(now) - lead) * 1000;
   setTimeout(jump, (lead + black() + SPLIT + FULL + 5) * 1000);
 }
-if (PREVIEW) { $('preview').hidden = false; addEventListener('load', jump); }
+if (PREVIEW) { $('preview').hidden = false; if (!COURTYARD) addEventListener('load', jump); }
 
 // ---------- Keeping itself up to date ----------
 const FILES = ['./', 'style.css', 'settings.js', 'adhkar.js', 'app.js', '../prayerData.js'];

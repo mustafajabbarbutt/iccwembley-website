@@ -13,6 +13,11 @@ Address: https://www.iccwembley.co.uk/tv/
 | 9 minutes after | Adhkar on the full screen, for 3 minutes |
 | 12 minutes after | Back to normal |
 
+On Fridays the black screen lasts 15 minutes from each khutbah time, so each of the later screens comes 7 minutes later.
+
+**Courtyard TV**: https://www.iccwembley.co.uk/tv/?courtyard shows only the posters, one after another, with the
+prayer times in the last quarter. It never goes black and never shows the adhkar.
+
 To see all of this quickly, open https://www.iccwembley.co.uk/tv/?preview
 To check a particular moment, add the date and time: `/tv/?at=2027-01-01T13:08:00`
 
@@ -22,6 +27,7 @@ To check a particular moment, add the date and time: `/tv/?at=2027-01-01T13:08:0
 2. Check the Windows clock and time zone are set automatically. The black screen follows this clock.
 3. Copy `setup/Install-ICC-TV.bat` and `setup/Start-ICC-TV.bat` to the TV, in the same folder.
 4. Double-click `Install-ICC-TV.bat`. If Windows warns you, choose More info, then Run anyway.
+   Press 1 for a prayer hall TV or 2 for the courtyard TV. Run it again to change your answer.
 5. Turn on Do not disturb in Windows so notifications do not appear over the display.
 
 It works on upright and wide TVs and picks the right layout by itself. If an upright TV shows the display

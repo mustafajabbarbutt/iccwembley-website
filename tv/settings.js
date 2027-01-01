@@ -6,7 +6,8 @@
 const SETTINGS = {
 
   // How many minutes the screen stays black, counted from the jamaat time
-  blackMinutes: { fajr: 8, dhuhr: 8, jumuah: 8, asr: 8, maghrib: 8, isha: 8 },
+  // Jumu'ah is longer because its times are when the khutbah starts, so it covers the khutbah and the salah
+  blackMinutes: { fajr: 8, dhuhr: 8, jumuah: 15, asr: 8, maghrib: 8, isha: 8 },
 
   // Then: adhkar on the top half, prayer times on the bottom half
   splitMinutes: 1,
@@ -26,6 +27,7 @@ const SETTINGS = {
   // Add  day: 'Saturday'      to show it on that day only.
   // Add  until: '2027-03-31'  to stop showing it after that date.
   // To have no posters at all, leave the list empty:  posters: [],
+  // The courtyard TV shows only the posters, one after another, for posterSeconds each.
   timesMinutes: 1.5,
   posterSeconds: 20,
   posterStopMinutes: 5, // only the prayer times are shown for this long before each jamaat

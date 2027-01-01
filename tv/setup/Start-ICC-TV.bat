@@ -1,7 +1,9 @@
 @echo off
 rem Opens the ICC Wembley TV display full screen, in Chrome if it is installed, otherwise in Edge.
+rem "Start-ICC-TV.bat courtyard" opens the courtyard version, which shows only the posters.
 setlocal
 set "PAGE=https://www.iccwembley.co.uk/tv/"
+if /i "%~1"=="courtyard" set "PAGE=%PAGE%?courtyard"
 set "OPTIONS=--no-first-run --no-default-browser-check --hide-crash-restore-bubble --disable-features=Translate"
 set "PROFILE=%LOCALAPPDATA%\ICC-TV\profile"
 for %%B in ("%ProgramFiles%\Google\Chrome\Application\chrome.exe" "%ProgramFiles(x86)%\Google\Chrome\Application\chrome.exe" "%LOCALAPPDATA%\Google\Chrome\Application\chrome.exe") do (
