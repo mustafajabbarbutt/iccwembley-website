@@ -43,19 +43,15 @@ function allJamaats(now) {
 
 // ---------- Which screen should be showing ----------
 const black = k => PREVIEW ? 10 : (SETTINGS.blackMinutes[k] ?? 8) * 60;
-const SPLIT = PREVIEW ? 15 : SETTINGS.splitMinutes * 60;
-const FULL = PREVIEW ? 30 : SETTINGS.fullMinutes * 60;
+const AFTER = PREVIEW ? 30 : SETTINGS.adhkarMinutes * 60;
 
 function phase(now) {
   if (COURTYARD) return {name: 'normal'};
   const sec = secs(now), last = allJamaats(now).filter(j => j.at <= sec).pop();
   if (!last) return {name: 'normal'};
-  let t = sec - last.at;
+  const t = sec - last.at;
   if (t < black(last.key)) return {name: 'black'};
-  t -= black(last.key);
-  if (t < SPLIT) return {name: 'split'};
-  t -= SPLIT;
-  if (t < FULL) return {name: 'full'};
+  if (t < black(last.key) + AFTER) return {name: 'adhkar'};
   return {name: 'normal'};
 }
 
@@ -131,7 +127,7 @@ function changes(now, b) {
     .map(([k, name]) => `Tomorrow, ${name} jamaat is at ${clock(jamaats(t, k)[0])}`);
 }
 
-// The quarter of the screen with just the prayer times, beside a poster or the adhkar
+// The part of the screen with just the prayer times, below a poster or the adhkar
 function drawStrip(screen, now) {
   const b = board(now), box = screen.querySelector('.strip');
   const html = !b ? '' : b.rows.map((r, i) => `<li class="${i === b.lit ? 'on' : ''}"><p class="n">${r.name}<small>${r.later ? 'Tomorrow' : ''}</small></p>
@@ -162,9 +158,11 @@ function posterNow(now) {
     const slot = Math.ceil(left / 5); // 5 seconds of prayer times, then 5 of a poster, and so on
     return left > 0 && slot % 2 ? list[list.length - (slot + 1) / 2] ?? null : null;
   }
-  // Prayer times only just before a jamaat, and for one full turn after the adhkar
-  if (all.some(j => sec > j.at - SETTINGS.posterStopMinutes * 60 && sec < j.at + black(j.key) + SPLIT + FULL + times)) return null;
-  return sec % turn < times ? null : list[Math.floor(sec / turn) % list.length];
+  // Only the prayer times are shown just before a jamaat
+  if (all.some(j => j.at > sec && j.at - sec < SETTINGS.posterStopMinutes * 60)) return null;
+  // Counted from the end of the last adhkar, so that the full timetable always comes first
+  const last = all.filter(j => j.at <= sec).pop(), t = last ? sec - last.at - black(last.key) - AFTER : sec;
+  return t < 0 || t % turn < times ? null : list[Math.floor(t / turn) % list.length];
 }
 
 function drawPoster(now) {
@@ -178,8 +176,9 @@ function drawPoster(now) {
 }
 
 // ---------- After the prayer ----------
-function drawAdhkar(box, list) {
-  box.innerHTML = list.map((x, i) => `<li class="${x.third ? 'third' : ''}"><span class="no">${i + 1}</span><p lang="ar">${x.ar}</p><span class="x">×${x.count}</span></li>`).join('');
+function drawAdhkar() {
+  const box = $('adhkar-list');
+  box.innerHTML = ADHKAR.map((x, i) => `<li class="${x.third ? 'third' : ''}"><span class="no">${i + 1}</span><p lang="ar">${x.ar}</p><span class="x">×${x.count}</span></li>`).join('');
   for (let s = 12; s > 2; s -= .1) { // the largest size that fits
     box.style.setProperty('--size', s + 'rem');
     if (box.scrollHeight <= box.clientHeight && [...box.querySelectorAll('p')].every(p => p.scrollWidth <= p.clientWidth)) break;
@@ -194,9 +193,8 @@ function tick() {
   second = secs(now);
   const p = phase(now), id = p.name, key = `${now.toDateString()} ${now.getHours()}:${now.getMinutes()}`;
   if (id !== shown) {
-    for (const s of ['normal', 'split', 'full']) $(s).hidden = s !== p.name;
-    if (p.name === 'split') { drawStrip($('split'), now); drawAdhkar($('split-top'), ADHKAR.list.slice(0, ADHKAR.split)); }
-    if (p.name === 'full') drawAdhkar($('full-page'), ADHKAR.list);
+    for (const s of ['normal', 'adhkar']) $(s).hidden = s !== p.name;
+    if (p.name === 'adhkar') { drawStrip($('adhkar'), now); drawAdhkar(); }
   }
   if (p.name === 'normal') {
     if (id !== shown || key !== minute) drawNormal(now);
@@ -212,7 +210,7 @@ function jump() {
   if (!next) return;
   const lead = LEAD + ready.size * 10;
   shift += (next.at - secs(now) - lead) * 1000;
-  setTimeout(jump, (lead + black() + SPLIT + FULL + 5) * 1000);
+  setTimeout(jump, (lead + black() + AFTER + 5) * 1000);
 }
 if (PREVIEW) { $('preview').hidden = false; if (!COURTYARD) addEventListener('load', jump); }
 

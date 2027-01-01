@@ -9,11 +9,8 @@ const SETTINGS = {
   // Jumu'ah is longer because its times are when the khutbah starts, so it covers the khutbah and the salah
   blackMinutes: { fajr: 7, dhuhr: 7, jumuah: 15, asr: 7, maghrib: 7, isha: 7 },
 
-  // Then: adhkar on three quarters of the screen, prayer times on the last quarter
-  splitMinutes: 2,
-
-  // Then: all the adhkar on the full screen, before going back to the normal screen
-  fullMinutes: 3,
+  // Then: all the adhkar, with the prayer times along the bottom, before going back to the normal screen
+  adhkarMinutes: 4,
 
   // Shown along the bottom for the last few minutes before each jamaat
   beforeJamaatMinutes: 3,

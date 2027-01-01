@@ -30,20 +30,15 @@
 </main>
 
 <!-- Posters take turns with the normal screen: three quarters poster, one quarter prayer times -->
-<section class="screen quarter" id="poster" hidden>
+<section class="screen" id="poster" hidden>
   <img id="poster-img" alt="">
   <ol class="strip"></ol>
 </section>
 
-<!-- 2. After the prayer: three quarters adhkar, one quarter prayer times -->
-<main class="screen quarter" id="split" hidden>
-  <ol class="adhkar" id="split-top" dir="rtl"></ol>
+<!-- 2. After the prayer: all the adhkar, with the prayer times along the bottom -->
+<main class="screen" id="adhkar" hidden>
+  <ol class="adhkar" id="adhkar-list" dir="rtl"></ol>
   <ol class="strip"></ol>
-</main>
-
-<!-- 3. Adhkar on the whole screen -->
-<main class="screen" id="full" hidden>
-  <ol class="adhkar" id="full-page" dir="rtl"></ol>
 </main>
 
 <!-- During the prayer nothing is shown: the page is simply black -->
