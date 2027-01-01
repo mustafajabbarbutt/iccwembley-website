@@ -6,33 +6,42 @@
 const SETTINGS = {
 
   // How many minutes the screen stays black, counted from the jamaat time
-  blackMinutes: { fajr: 8, dhuhr: 8, jumuah: 8, asr: 8, maghrib: 8, isha: 8 },
+  // Jumu'ah is longer because its times are when the khutbah starts, so it covers the khutbah and the salah
+  blackMinutes: { fajr: 7, dhuhr: 7, jumuah: 15, asr: 7, maghrib: 7, isha: 7 },
 
-  // Then: adhkar on the top half, prayer times on the bottom half
-  splitMinutes: 1,
-
-  // Then: adhkar on the full screen, before going back to the normal screen.
-  // This time is shared equally between the full-screen pages in adhkar.js
-  fullMinutes: 3,
+  // Then: all the adhkar, with the prayer times along the bottom, before going back to the normal screen
+  adhkarMinutes: 4,
 
   // Shown along the bottom for the last few minutes before each jamaat
   beforeJamaatMinutes: 3,
   beforeJamaat: 'Please switch your phone to silent',
 
-  // Posters: the prayer times show, then one poster, then the prayer times, then the next poster, and so on.
-  // To add one, upload the picture (JPG or PNG, not PDF) to the website's main folder, where the
-  // other posters are, and add a line here with its exact file name.
-  // Add  day: 'Saturday'      to show it on that day only.
-  // Add  until: '2027-03-31'  to stop showing it after that date.
-  // To have no posters at all, leave the list empty:  posters: [],
-  timesMinutes: 3,
+  // The full timetable shows for timesMinutes, then one poster for posterSeconds, then the timetable,
+  // then the next poster, and so on. The courtyard TV takes the same turns, but never goes black and
+  // never shows the adhkar.
+  timesMinutes: 2,
   posterSeconds: 20,
   posterStopMinutes: 5, // only the prayer times are shown for this long before each jamaat
-  posters: [
+
+  // POSTERS. There are two lists: one for the prayer hall TVs and one for the courtyard TV.
+  // To add a poster, upload the picture (JPG or PNG, not PDF) to the website's main folder, then copy
+  // one of the lines below into the right list and put in the picture's exact file name.
+  // To stop showing a poster, delete its line. To show it in both places, put it in both lists.
+  // Add  day: 'Saturday'      to show it on that day only.
+  // Add  until: '2027-03-31'  to stop showing it after that date. For example:
+  //   { file: 'my-poster.jpg', until: '2027-03-31' },
+  // A TV with nothing in its list shows just the timetable.
+
+  // Both prayer hall TVs
+  hallPosters: [
     { file: 'youth-activities-poster.jpg' },
     { file: 'physiotherapy-clinic-poster.png' },
     { file: 'tajweed-poster.png' },
     { file: 'tafseer-poster.png' },
+  ],
+
+  // Courtyard TV
+  courtyardPosters: [
   ],
 
   // Extra notices for the line along the bottom, shown in turn with sunrise, Jumu'ah and jamaat changes.

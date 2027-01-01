@@ -29,21 +29,16 @@
   <footer class="foot" id="foot"></footer>
 </main>
 
-<!-- Posters take turns with the normal screen -->
+<!-- Posters take turns with the normal screen: three quarters poster, one quarter prayer times -->
 <section class="screen" id="poster" hidden>
   <img id="poster-img" alt="">
+  <ol class="strip"></ol>
 </section>
 
-<!-- 2. After the prayer: adhkar on the top half, today's times on the bottom half -->
-<main class="screen" id="split" hidden>
-  <section class="adhkar" id="split-top"></section>
-  <section class="times"><table id="table"></table></section>
-</main>
-
-<!-- 3. Adhkar on the whole screen -->
-<main class="screen" id="full" hidden>
-  <section class="adhkar" id="full-page"></section>
-  <footer class="pages" id="pages"></footer>
+<!-- 2. After the prayer: all the adhkar, with the prayer times along the bottom -->
+<main class="screen" id="adhkar" hidden>
+  <ol class="adhkar" id="adhkar-list" dir="rtl"></ol>
+  <ol class="strip"></ol>
 </main>
 
 <!-- During the prayer nothing is shown: the page is simply black -->

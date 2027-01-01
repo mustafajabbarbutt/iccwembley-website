@@ -6,6 +6,7 @@ const PRAYERS = [['fajr','Fajr'],['dhuhr','Dhuhr'],['asr','Asr'],['maghrib','Mag
 const DATA = typeof prayerData === 'undefined' ? {} : prayerData;
 const query = new URLSearchParams(location.search);
 const PREVIEW = query.has('preview');
+const COURTYARD = query.has('courtyard'); // the timetable and posters only: no black screen, no adhkar
 const DAY = 86400;
 
 // ---------- Clock ----------
@@ -41,19 +42,15 @@ function allJamaats(now) {
 }
 
 // ---------- Which screen should be showing ----------
-const black = k => PREVIEW ? 10 : (SETTINGS.blackMinutes[k] ?? 8) * 60;
-const SPLIT = PREVIEW ? 15 : SETTINGS.splitMinutes * 60;
-const FULL = PREVIEW ? ADHKAR.full.length * 8 : SETTINGS.fullMinutes * 60;
+const black = k => COURTYARD ? 0 : PREVIEW ? 10 : (SETTINGS.blackMinutes[k] ?? 8) * 60;
+const AFTER = COURTYARD ? 0 : PREVIEW ? 30 : SETTINGS.adhkarMinutes * 60;
 
 function phase(now) {
   const sec = secs(now), last = allJamaats(now).filter(j => j.at <= sec).pop();
   if (!last) return {name: 'normal'};
-  let t = sec - last.at;
+  const t = sec - last.at;
   if (t < black(last.key)) return {name: 'black'};
-  t -= black(last.key);
-  if (t < SPLIT) return {name: 'split'};
-  t -= SPLIT;
-  if (t < FULL) return {name: 'full', page: Math.floor(t / FULL * ADHKAR.full.length)};
+  if (t < black(last.key) + AFTER) return {name: 'adhkar'};
   return {name: 'normal'};
 }
 
@@ -95,7 +92,7 @@ function drawSeconds(now) {
     const {name, start: begin, jamaat, later} = b.rows[b.lit], off = later ? DAY : 0;
     const start = begin * 60 + off, j = jamaat.map(m => m * 60 + off).find(t => t > sec);
     const waiting = start > sec && start < j, left = (waiting ? start : j) - sec, p = n => String(n).padStart(2, '0');
-    $('next-l').textContent = `${name} ${waiting ? 'begins' : 'jamaat'} in`;
+    $('next-l').textContent = `${name} ${waiting ? 'begins' : name === "Jumu'ah" ? 'khutbah' : 'jamaat'} in`;
     $('next-t').textContent = `${left >= 3600 ? Math.floor(left / 3600) + ':' + p(Math.floor(left / 60) % 60) : Math.floor(left / 60)}:${p(left % 60)}`;
   }
 
@@ -129,11 +126,20 @@ function changes(now, b) {
     .map(([k, name]) => `Tomorrow, ${name} jamaat is at ${clock(jamaats(t, k)[0])}`);
 }
 
+// The part of the screen with just the prayer times, below a poster or the adhkar
+function drawStrip(screen, now) {
+  const b = board(now), box = screen.querySelector('.strip');
+  const html = !b ? '' : b.rows.map((r, i) => `<li class="${i === b.lit ? 'on' : ''}"><p class="n">${r.name}<small>${r.later ? 'Tomorrow' : ''}</small></p>
+    <p class="t${r.jamaat.length > 1 ? ' two' : ''}">${r.jamaat.map(clock).join('<br>')}</p><p class="b">Begins ${clock(r.start)}</p></li>`).join('');
+  if (box.dataset.html !== html) box.innerHTML = box.dataset.html = html;
+}
+
 // ---------- Posters ----------
 // Load them all at the start, so they are saved on the TV. One that is missing or broken is never shown
+const POSTERS = (COURTYARD ? SETTINGS.courtyardPosters : SETTINGS.hallPosters) ?? [];
 const ready = new Set();
 const posterUrl = p => '../' + encodeURI(p.file);
-for (const p of SETTINGS.posters ?? []) {
+for (const p of POSTERS) {
   const img = new Image();
   img.onload = () => ready.add(p);
   img.src = posterUrl(p);
@@ -144,51 +150,38 @@ function posterNow(now) {
   const iso = [now.getFullYear(), now.getMonth() + 1, now.getDate()].map(n => String(n).padStart(2, '0')).join('-');
   const day = now.toLocaleDateString('en-GB', {weekday:'long'}), sec = secs(now), all = allJamaats(now);
   const times = SETTINGS.timesMinutes * 60, turn = times + SETTINGS.posterSeconds;
-  const list = (SETTINGS.posters ?? []).filter(p => ready.has(p) && (!p.day || p.day === day) && (!p.until || iso <= p.until));
+  const list = POSTERS.filter(p => ready.has(p) && (!p.day || p.day === day) && (!p.until || iso <= p.until));
   if (!list.length) return null;
   if (PREVIEW) {
     const next = all.find(j => j.at > sec), left = next ? next.at - sec - LEAD : 0;
     const slot = Math.ceil(left / 5); // 5 seconds of prayer times, then 5 of a poster, and so on
     return left > 0 && slot % 2 ? list[list.length - (slot + 1) / 2] ?? null : null;
   }
-  // Prayer times only just before a jamaat, and for one full turn after the adhkar
-  if (all.some(j => sec > j.at - SETTINGS.posterStopMinutes * 60 && sec < j.at + black(j.key) + SPLIT + FULL + times)) return null;
-  return sec % turn < times ? null : list[Math.floor(sec / turn) % list.length];
+  // Only the prayer times are shown just before a jamaat
+  if (all.some(j => j.at > sec && j.at - sec < SETTINGS.posterStopMinutes * 60)) return null;
+  // Counted from the end of the last adhkar (in the courtyard, from the jamaat), so that the full timetable always comes first
+  const last = all.filter(j => j.at <= sec).pop(), t = last ? sec - last.at - black(last.key) - AFTER : sec;
+  return t < 0 || t % turn < times ? null : list[Math.floor(t / turn) % list.length];
 }
 
 function drawPoster(now) {
   const p = posterNow(now);
-  if (p && $('poster-img').getAttribute('src') !== posterUrl(p)) $('poster-img').src = posterUrl(p);
+  if (p && $('poster-img').getAttribute('src') !== posterUrl(p)) {
+    $('poster-img').src = posterUrl(p);
+    $('poster-img').animate([{opacity: 0}, {opacity: 1}], 1200);
+  }
+  if (p) drawStrip($('poster'), now);
   $('poster').hidden = !p;
 }
 
 // ---------- After the prayer ----------
-function drawAdhkar(box, page) {
-  box.className = `adhkar${page.columns ? ' cols' : ''}${page.rtl ? ' rtl' : ''}`;
-  box.innerHTML = (page.heading ? `<h2 lang="ar" dir="rtl">${page.heading}</h2>` : '') + page.items.map(i => `<div class="dua${i.wide ? ' wide' : ''}">
-    <p class="ar" lang="ar" dir="rtl">${i.ar}${i.count ? `<span class="x">×${i.count}</span>` : ''}</p>
-    ${i.tr ? `<p class="tr" dir="ltr">${i.tr}</p>` : ''}${i.en ? `<p class="en" dir="ltr">${i.en}</p>` : ''}${i.ref ? `<p class="ref">${i.ref}</p>` : ''}</div>`).join('');
-  for (let s = 1.6; s > .4; s -= .03) { // the largest size that fits
-    box.style.setProperty('--s', s);
-    if (box.scrollHeight <= box.clientHeight && box.scrollWidth <= box.clientWidth) break;
+function drawAdhkar() {
+  const box = $('adhkar-list');
+  box.innerHTML = ADHKAR.map((x, i) => `<li class="${x.third ? 'third' : ''}"><span class="no">${i + 1}</span><p lang="ar">${x.ar}</p><span class="x">×${x.count}</span></li>`).join('');
+  for (let s = 12; s > 2; s -= .1) { // the largest size that fits
+    box.style.setProperty('--size', s + 'rem');
+    if (box.scrollHeight <= box.clientHeight && [...box.querySelectorAll('p')].every(p => p.scrollWidth <= p.clientWidth)) break;
   }
-}
-
-function drawTable(now) {
-  const e = entry(now), lit = PRAYERS.findIndex(([k]) => jamaats(e, k).some(m => m * 60 > secs(now)));
-  const title = ([k, name]) => k === 'dhuhr' && isJumuah(e, now) ? "Jumu'ah" : name;
-  if (innerHeight > innerWidth) { // upright TV: one prayer per row
-    $('table').innerHTML = '<tr><th>Today</th><th>Begins</th><th>Jamaat</th></tr>' + PRAYERS.map((p, i) => {
-      const j = jamaats(e, p[0]);
-      return `<tr class="${i === lit ? 'on' : ''}"><th scope="row">${title(p)}</th><td>${clock(begins(e, p[0]))}</td><td class="${j.length > 1 ? 'two' : ''}">${j.map(clock).join(' & ')}</td></tr>`;
-    }).join('');
-    return;
-  }
-  const row = (cls, head, tag, cell) => `<tr class="${cls}"><th scope="row">${head}</th>${PRAYERS.map((p, i) => cell(p, i === lit ? 'on' : '')).join('')}</tr>`;
-  $('table').innerHTML =
-    row('', 'Today', 'th', (p, on) => `<th class="${on}">${title(p)}</th>`) +
-    row('', 'Begins', 'td', ([k], on) => `<td class="${on}">${clock(begins(e, k))}</td>`) +
-    row('j', 'Jamaat', 'td', ([k], on) => { const j = jamaats(e, k); return `<td class="${on}${j.length > 1 ? ' two' : ''}">${j.map(clock).join('<br>')}</td>`; });
 }
 
 // ---------- Run ----------
@@ -197,14 +190,10 @@ function tick() {
   const now = london();
   if (secs(now) === second) return;
   second = secs(now);
-  const p = phase(now), id = p.name + (p.page ?? ''), key = `${now.toDateString()} ${now.getHours()}:${now.getMinutes()}`;
+  const p = phase(now), id = p.name, key = `${now.toDateString()} ${now.getHours()}:${now.getMinutes()}`;
   if (id !== shown) {
-    for (const s of ['normal', 'split', 'full']) $(s).hidden = s !== p.name;
-    if (p.name === 'split') { drawTable(now); drawAdhkar($('split-top'), ADHKAR.split); }
-    if (p.name === 'full') {
-      drawAdhkar($('full-page'), ADHKAR.full[p.page]);
-      $('pages').innerHTML = ADHKAR.full.map((x, i) => `<span class="${i === p.page ? 'now' : ''}">${x.name}</span>`).join('');
-    }
+    for (const s of ['normal', 'adhkar']) $(s).hidden = s !== p.name;
+    if (p.name === 'adhkar') { drawStrip($('adhkar'), now); drawAdhkar(); }
   }
   if (p.name === 'normal') {
     if (id !== shown || key !== minute) drawNormal(now);
@@ -220,7 +209,7 @@ function jump() {
   if (!next) return;
   const lead = LEAD + ready.size * 10;
   shift += (next.at - secs(now) - lead) * 1000;
-  setTimeout(jump, (lead + black() + SPLIT + FULL + 5) * 1000);
+  setTimeout(jump, (lead + black() + AFTER + 5) * 1000);
 }
 if (PREVIEW) { $('preview').hidden = false; addEventListener('load', jump); }
 
