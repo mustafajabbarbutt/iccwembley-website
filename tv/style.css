@@ -47,8 +47,19 @@ body{font:500 3rem/1.35 'Hanken Grotesk',system-ui,sans-serif;color:var(--ink);f
 .foot{grid-row:4;background:var(--cobalt);font-size:4rem;line-height:1.2;font-weight:600;text-align:center;padding:1.6rem 4rem;min-height:8rem}
 
 /* ---------- Posters ---------- */
-#poster{background:var(--night)}
+#poster{display:grid;grid-template-columns:3fr 1fr;grid-template-rows:minmax(0,1fr);background:var(--night);color:#fff}
 #poster img{display:block;width:100%;height:100%;object-fit:contain}
+.strip{display:grid;grid-template-rows:repeat(5,minmax(0,1fr));list-style:none;border-left:.8rem solid var(--brick)}
+.strip li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:center;align-items:center;gap:0 1.6rem;padding:0 2.4rem}
+.strip li+li{border-top:2px solid #2a4480}
+.strip .n{font-size:4.4rem}
+.strip .n small{font-size:2.4rem;height:auto}
+.strip .t{font:600 9rem/1 var(--head);padding-top:.14em}
+.strip .t.two{font-size:6rem}
+.strip .b{grid-column:1/-1;font-size:3.2rem;font-weight:600;color:#dbe5f8}
+.strip .on{background:var(--lamp)}
+.strip .on,.strip .on .b{color:#2b1a05}
+.strip .on small{color:#7d3410}
 
 /* ---------- Adhkar ---------- */
 .adhkar{--s:1;color:#fff;display:grid;align-content:space-evenly;justify-items:center;text-align:center;gap:calc(2rem*var(--s));padding:3.4rem 7rem 2rem;overflow:hidden}
@@ -112,6 +123,16 @@ table .on{background:var(--lamp);color:#2b1a05;border-color:#e0ac45}
   .rows .t{grid-area:auto;font-size:19.6rem;line-height:.9}
   .rows .t.two{font-size:13rem;line-height:.98}
   .foot{font-size:4rem;padding:2.4rem 3rem;min-height:9.6rem}
+
+  #poster{grid-template-columns:none;grid-template-rows:minmax(0,3fr) minmax(0,1fr)}
+  .strip{grid-template:minmax(0,1fr)/repeat(5,minmax(0,1fr));border-left:0;border-top:.8rem solid var(--brick)}
+  .strip li{grid-template-columns:none;grid-template-rows:auto 1fr auto;align-content:stretch;justify-items:center;text-align:center;padding:2.4rem 0 3rem}
+  .strip li+li{border-top:0;border-left:2px solid #2a4480}
+  .strip .n{font-size:5rem;text-align:center;padding-top:.6rem}
+  .strip .n small{font-size:2.8rem;height:3.4rem}
+  .strip .t{font-size:9.6rem}
+  .strip .t.two{font-size:8rem;line-height:.95}
+  .strip .b{font-size:3.3rem}
 
   .adhkar{padding:4rem 5rem 2rem}
   .adhkar.cols{grid-template-columns:none}

@@ -19,13 +19,14 @@ const SETTINGS = {
   beforeJamaatMinutes: 3,
   beforeJamaat: 'Please switch your phone to silent',
 
-  // Posters: the prayer times show, then one poster, then the prayer times, then the next poster, and so on.
+  // Posters take three quarters of the screen, with the prayer times in the last quarter.
+  // The full timetable shows, then one poster, then the prayer times, then the next poster, and so on.
   // To add one, upload the picture (JPG or PNG, not PDF) to the website's main folder, where the
   // other posters are, and add a line here with its exact file name.
   // Add  day: 'Saturday'      to show it on that day only.
   // Add  until: '2027-03-31'  to stop showing it after that date.
   // To have no posters at all, leave the list empty:  posters: [],
-  timesMinutes: 3,
+  timesMinutes: 1.5,
   posterSeconds: 20,
   posterStopMinutes: 5, // only the prayer times are shown for this long before each jamaat
   posters: [

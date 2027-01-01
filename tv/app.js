@@ -159,6 +159,10 @@ function posterNow(now) {
 function drawPoster(now) {
   const p = posterNow(now);
   if (p && $('poster-img').getAttribute('src') !== posterUrl(p)) $('poster-img').src = posterUrl(p);
+  const b = p && board(now);
+  const html = !b ? '' : b.rows.map((r, i) => `<li class="${i === b.lit ? 'on' : ''}"><p class="n">${r.name}<small>${r.later ? 'Tomorrow' : ''}</small></p>
+    <p class="t${r.jamaat.length > 1 ? ' two' : ''}">${r.jamaat.map(clock).join('<br>')}</p><p class="b">Begins ${clock(r.start)}</p></li>`).join('');
+  if (p && $('strip').dataset.html !== html) $('strip').innerHTML = $('strip').dataset.html = html;
   $('poster').hidden = !p;
 }
 
