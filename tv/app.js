@@ -44,7 +44,7 @@ function allJamaats(now) {
 // ---------- Which screen should be showing ----------
 const black = k => PREVIEW ? 10 : (SETTINGS.blackMinutes[k] ?? 8) * 60;
 const SPLIT = PREVIEW ? 15 : SETTINGS.splitMinutes * 60;
-const FULL = PREVIEW ? ADHKAR.full.length * 8 : SETTINGS.fullMinutes * 60;
+const FULL = PREVIEW ? 30 : SETTINGS.fullMinutes * 60;
 
 function phase(now) {
   if (COURTYARD) return {name: 'normal'};
@@ -55,7 +55,7 @@ function phase(now) {
   t -= black(last.key);
   if (t < SPLIT) return {name: 'split'};
   t -= SPLIT;
-  if (t < FULL) return {name: 'full', page: Math.floor(t / FULL * ADHKAR.full.length)};
+  if (t < FULL) return {name: 'full'};
   return {name: 'normal'};
 }
 
@@ -173,13 +173,10 @@ function drawPoster(now) {
 }
 
 // ---------- After the prayer ----------
-function drawAdhkar(box, page) {
-  box.className = `adhkar${page.columns ? ' cols' : ''}${page.rtl ? ' rtl' : ''}`;
-  box.innerHTML = (page.heading ? `<h2 lang="ar" dir="rtl">${page.heading}</h2>` : '') + page.items.map(i => `<div class="dua${i.wide ? ' wide' : ''}">
-    <p class="ar" lang="ar" dir="rtl">${i.ar}${i.count ? `<span class="x">×${i.count}</span>` : ''}</p>
-    ${i.tr ? `<p class="tr" dir="ltr">${i.tr}</p>` : ''}${i.en ? `<p class="en" dir="ltr">${i.en}</p>` : ''}${i.ref ? `<p class="ref">${i.ref}</p>` : ''}</div>`).join('');
-  for (let s = 1.6; s > .4; s -= .03) { // the largest size that fits
-    box.style.setProperty('--s', s);
+function drawAdhkar(box, list) {
+  box.innerHTML = list.map((x, i) => `<li class="${x.third ? 'third' : ''}"><span class="no">${i + 1}</span><p lang="ar">${x.ar}</p><span class="x">×${x.count}</span></li>`).join('');
+  for (let s = 12; s > 2; s -= .1) { // the largest size that fits
+    box.style.setProperty('--size', s + 'rem');
     if (box.scrollHeight <= box.clientHeight && box.scrollWidth <= box.clientWidth) break;
   }
 }
@@ -207,14 +204,11 @@ function tick() {
   const now = london();
   if (secs(now) === second) return;
   second = secs(now);
-  const p = phase(now), id = p.name + (p.page ?? ''), key = `${now.toDateString()} ${now.getHours()}:${now.getMinutes()}`;
+  const p = phase(now), id = p.name, key = `${now.toDateString()} ${now.getHours()}:${now.getMinutes()}`;
   if (id !== shown) {
     for (const s of ['normal', 'split', 'full']) $(s).hidden = s !== p.name;
-    if (p.name === 'split') { drawTable(now); drawAdhkar($('split-top'), ADHKAR.split); }
-    if (p.name === 'full') {
-      drawAdhkar($('full-page'), ADHKAR.full[p.page]);
-      $('pages').innerHTML = ADHKAR.full.map((x, i) => `<span class="${i === p.page ? 'now' : ''}">${x.name}</span>`).join('');
-    }
+    if (p.name === 'split') { drawTable(now); drawAdhkar($('split-top'), ADHKAR.list.slice(0, ADHKAR.split)); }
+    if (p.name === 'full') drawAdhkar($('full-page'), ADHKAR.list);
   }
   if (p.name === 'normal') {
     if (id !== shown || key !== minute) drawNormal(now);
