@@ -7,13 +7,12 @@ const SETTINGS = {
 
   // How many minutes the screen stays black, counted from the jamaat time
   // Jumu'ah is longer because its times are when the khutbah starts, so it covers the khutbah and the salah
-  blackMinutes: { fajr: 8, dhuhr: 8, jumuah: 15, asr: 8, maghrib: 8, isha: 8 },
+  blackMinutes: { fajr: 7, dhuhr: 7, jumuah: 15, asr: 7, maghrib: 7, isha: 7 },
 
-  // Then: adhkar on the top half, prayer times on the bottom half
-  splitMinutes: 1,
+  // Then: adhkar on three quarters of the screen, prayer times on the last quarter
+  splitMinutes: 2,
 
-  // Then: adhkar on the full screen, before going back to the normal screen.
-  // This time is shared equally between the full-screen pages in adhkar.js
+  // Then: all the adhkar on the full screen, before going back to the normal screen
   fullMinutes: 3,
 
   // Shown along the bottom for the last few minutes before each jamaat
@@ -28,7 +27,7 @@ const SETTINGS = {
   // Add  until: '2027-03-31'  to stop showing it after that date.
   // To have no posters at all, leave the list empty:  posters: [],
   // The courtyard TV shows only the posters, one after another, for posterSeconds each.
-  timesMinutes: 1.5,
+  timesMinutes: 2,
   posterSeconds: 20,
   posterStopMinutes: 5, // only the prayer times are shown for this long before each jamaat
   posters: [

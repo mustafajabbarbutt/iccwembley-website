@@ -131,6 +131,14 @@ function changes(now, b) {
     .map(([k, name]) => `Tomorrow, ${name} jamaat is at ${clock(jamaats(t, k)[0])}`);
 }
 
+// The quarter of the screen with just the prayer times, beside a poster or the adhkar
+function drawStrip(screen, now) {
+  const b = board(now), box = screen.querySelector('.strip');
+  const html = !b ? '' : b.rows.map((r, i) => `<li class="${i === b.lit ? 'on' : ''}"><p class="n">${r.name}<small>${r.later ? 'Tomorrow' : ''}</small></p>
+    <p class="t${r.jamaat.length > 1 ? ' two' : ''}">${r.jamaat.map(clock).join('<br>')}</p><p class="b">Begins ${clock(r.start)}</p></li>`).join('');
+  if (box.dataset.html !== html) box.innerHTML = box.dataset.html = html;
+}
+
 // ---------- Posters ----------
 // Load them all at the start, so they are saved on the TV. One that is missing or broken is never shown
 const ready = new Set();
@@ -165,10 +173,7 @@ function drawPoster(now) {
     $('poster-img').src = posterUrl(p);
     $('poster-img').animate([{opacity: 0}, {opacity: 1}], 1200);
   }
-  const b = p && board(now);
-  const html = !b ? '' : b.rows.map((r, i) => `<li class="${i === b.lit ? 'on' : ''}"><p class="n">${r.name}<small>${r.later ? 'Tomorrow' : ''}</small></p>
-    <p class="t${r.jamaat.length > 1 ? ' two' : ''}">${r.jamaat.map(clock).join('<br>')}</p><p class="b">Begins ${clock(r.start)}</p></li>`).join('');
-  if (p && $('strip').dataset.html !== html) $('strip').innerHTML = $('strip').dataset.html = html;
+  if (p) drawStrip($('poster'), now);
   $('poster').hidden = !p;
 }
 
@@ -177,25 +182,8 @@ function drawAdhkar(box, list) {
   box.innerHTML = list.map((x, i) => `<li class="${x.third ? 'third' : ''}"><span class="no">${i + 1}</span><p lang="ar">${x.ar}</p><span class="x">×${x.count}</span></li>`).join('');
   for (let s = 12; s > 2; s -= .1) { // the largest size that fits
     box.style.setProperty('--size', s + 'rem');
-    if (box.scrollHeight <= box.clientHeight && box.scrollWidth <= box.clientWidth) break;
+    if (box.scrollHeight <= box.clientHeight && [...box.querySelectorAll('p')].every(p => p.scrollWidth <= p.clientWidth)) break;
   }
-}
-
-function drawTable(now) {
-  const e = entry(now), lit = PRAYERS.findIndex(([k]) => jamaats(e, k).some(m => m * 60 > secs(now)));
-  const title = ([k, name]) => k === 'dhuhr' && isJumuah(e, now) ? "Jumu'ah" : name;
-  if (innerHeight > innerWidth) { // upright TV: one prayer per row
-    $('table').innerHTML = '<tr><th>Today</th><th>Begins</th><th>Jamaat</th></tr>' + PRAYERS.map((p, i) => {
-      const j = jamaats(e, p[0]);
-      return `<tr class="${i === lit ? 'on' : ''}"><th scope="row">${title(p)}</th><td>${clock(begins(e, p[0]))}</td><td class="${j.length > 1 ? 'two' : ''}">${j.map(clock).join(' & ')}</td></tr>`;
-    }).join('');
-    return;
-  }
-  const row = (cls, head, tag, cell) => `<tr class="${cls}"><th scope="row">${head}</th>${PRAYERS.map((p, i) => cell(p, i === lit ? 'on' : '')).join('')}</tr>`;
-  $('table').innerHTML =
-    row('', 'Today', 'th', (p, on) => `<th class="${on}">${title(p)}</th>`) +
-    row('', 'Begins', 'td', ([k], on) => `<td class="${on}">${clock(begins(e, k))}</td>`) +
-    row('j', 'Jamaat', 'td', ([k], on) => { const j = jamaats(e, k); return `<td class="${on}${j.length > 1 ? ' two' : ''}">${j.map(clock).join('<br>')}</td>`; });
 }
 
 // ---------- Run ----------
@@ -207,7 +195,7 @@ function tick() {
   const p = phase(now), id = p.name, key = `${now.toDateString()} ${now.getHours()}:${now.getMinutes()}`;
   if (id !== shown) {
     for (const s of ['normal', 'split', 'full']) $(s).hidden = s !== p.name;
-    if (p.name === 'split') { drawTable(now); drawAdhkar($('split-top'), ADHKAR.list.slice(0, ADHKAR.split)); }
+    if (p.name === 'split') { drawStrip($('split'), now); drawAdhkar($('split-top'), ADHKAR.list.slice(0, ADHKAR.split)); }
     if (p.name === 'full') drawAdhkar($('full-page'), ADHKAR.list);
   }
   if (p.name === 'normal') {

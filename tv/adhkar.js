@@ -5,7 +5,7 @@
  */
 const ADHKAR = {
 
-  // How many of them, from the start of the list, to show on the top half of the split screen
+  // How many of them, from the start of the list, to show on the split screen
   split: 7,
 
   // The full screen shows all of them together

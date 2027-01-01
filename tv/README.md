@@ -7,13 +7,13 @@ Address: https://www.iccwembley.co.uk/tv/
 | When | Screen |
 |---|---|
 | Normally | Start and jamaat times as large as possible, clock, dates and countdown, with one line below for sunrise, Jumu'ah and jamaat changes. Once a jamaat has finished, that prayer shows tomorrow's times |
-| Between prayers | The full timetable for 1 minute 30 seconds, then a poster for 20 seconds with the prayer times in the bottom quarter, then the timetable, then the next poster. Not in the 5 minutes before a jamaat |
-| Jamaat time | Black, for 8 minutes |
-| 8 minutes after | Adhkar on the top half, today's times on the bottom half, for 1 minute |
+| Between prayers | The full timetable for 2 minutes, then a poster for 20 seconds with the prayer times in the last quarter, then the timetable, then the next poster. No posters in the 5 minutes before a jamaat |
+| Jamaat time | Black, for 7 minutes |
+| 7 minutes after | Adhkar on three quarters of the screen, prayer times on the last quarter, for 2 minutes |
 | 9 minutes after | All the adhkar on one full screen, for 3 minutes |
 | 12 minutes after | Back to normal |
 
-On Fridays the black screen lasts 15 minutes from each khutbah time, so each of the later screens comes 7 minutes later.
+On Fridays the black screen lasts 15 minutes from each khutbah time, so each of the later screens comes 8 minutes later.
 
 **Courtyard TV**: https://www.iccwembley.co.uk/tv/?courtyard shows only the posters, one after another, with the
 prayer times in the last quarter. It never goes black and never shows the adhkar.
