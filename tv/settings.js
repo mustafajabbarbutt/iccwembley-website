@@ -34,14 +34,15 @@ const SETTINGS = {
 
   // Both prayer hall TVs
   hallPosters: [
-    { file: 'youth-activities-poster.jpg' },
-    { file: 'physiotherapy-clinic-poster.png' },
     { file: 'tajweed-poster.png' },
     { file: 'tafseer-poster.png' },
   ],
 
   // Courtyard TV
   courtyardPosters: [
+    { file: 'youth-activities-poster.jpg' },
+    { file: 'tajweed-poster.png' },
+    { file: 'tafseer-poster.png' },
   ],
 
   // Extra notices for the line along the bottom, shown in turn with sunrise, Jumu'ah and jamaat changes.
