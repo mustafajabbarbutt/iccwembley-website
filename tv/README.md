@@ -14,8 +14,8 @@ Address: https://www.iccwembley.co.uk/tv/
 
 On Fridays the black screen lasts 15 minutes from each khutbah time, so the adhkar come 8 minutes later than on other days.
 
-**Courtyard TV**: https://www.iccwembley.co.uk/tv/?courtyard takes the same turns between the full timetable and the
-posters, but never goes black and never shows the adhkar. To see it quickly, open https://www.iccwembley.co.uk/tv/?courtyard&preview
+**Courtyard TV**: https://www.iccwembley.co.uk/tv/?courtyard takes the same turns between the full timetable and its
+own posters, but never goes black and never shows the adhkar. To see it quickly, open https://www.iccwembley.co.uk/tv/?courtyard&preview
 
 To see all of this quickly, open https://www.iccwembley.co.uk/tv/?preview
 To check a particular moment, add the date and time: `/tv/?at=2027-01-01T13:08:00`
@@ -39,7 +39,8 @@ The TV needs internet the first time. After that it keeps a copy and carries on 
 
 - **Prayer times**: `prayerData.js`, as for the website. Nothing else to do.
 - **Notices and minutes**: `tv/settings.js`
-- **Posters**: upload the picture to the website's main folder, then add its file name to the list in `tv/settings.js`
+- **Posters**: upload the picture to the website's main folder, then add its file name in `tv/settings.js`, to
+  `hallPosters` for the two prayer hall TVs or `courtyardPosters` for the courtyard TV
 - **Adhkar**: `tv/adhkar.js`
 
 The TVs check for changes every 10 minutes and update themselves, never during a prayer.

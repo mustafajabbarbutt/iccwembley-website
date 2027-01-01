@@ -16,22 +16,32 @@ const SETTINGS = {
   beforeJamaatMinutes: 3,
   beforeJamaat: 'Please switch your phone to silent',
 
-  // Posters take three quarters of the screen, with the prayer times in the last quarter.
-  // The full timetable shows, then one poster, then the prayer times, then the next poster, and so on.
-  // To add one, upload the picture (JPG or PNG, not PDF) to the website's main folder, where the
-  // other posters are, and add a line here with its exact file name.
-  // Add  day: 'Saturday'      to show it on that day only.
-  // Add  until: '2027-03-31'  to stop showing it after that date.
-  // To have no posters at all, leave the list empty:  posters: [],
-  // The courtyard TV takes the same turns, but never goes black and never shows the adhkar.
+  // The full timetable shows for timesMinutes, then one poster for posterSeconds, then the timetable,
+  // then the next poster, and so on. The courtyard TV takes the same turns, but never goes black and
+  // never shows the adhkar.
   timesMinutes: 2,
   posterSeconds: 20,
   posterStopMinutes: 5, // only the prayer times are shown for this long before each jamaat
-  posters: [
+
+  // POSTERS. There are two lists: one for the prayer hall TVs and one for the courtyard TV.
+  // To add a poster, upload the picture (JPG or PNG, not PDF) to the website's main folder, then copy
+  // one of the lines below into the right list and put in the picture's exact file name.
+  // To stop showing a poster, delete its line. To show it in both places, put it in both lists.
+  // Add  day: 'Saturday'      to show it on that day only.
+  // Add  until: '2027-03-31'  to stop showing it after that date. For example:
+  //   { file: 'my-poster.jpg', until: '2027-03-31' },
+  // A TV with nothing in its list shows just the timetable.
+
+  // Both prayer hall TVs
+  hallPosters: [
     { file: 'youth-activities-poster.jpg' },
     { file: 'physiotherapy-clinic-poster.png' },
     { file: 'tajweed-poster.png' },
     { file: 'tafseer-poster.png' },
+  ],
+
+  // Courtyard TV
+  courtyardPosters: [
   ],
 
   // Extra notices for the line along the bottom, shown in turn with sunrise, Jumu'ah and jamaat changes.

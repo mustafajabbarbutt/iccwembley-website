@@ -136,9 +136,10 @@ function drawStrip(screen, now) {
 
 // ---------- Posters ----------
 // Load them all at the start, so they are saved on the TV. One that is missing or broken is never shown
+const POSTERS = (COURTYARD ? SETTINGS.courtyardPosters : SETTINGS.hallPosters) ?? [];
 const ready = new Set();
 const posterUrl = p => '../' + encodeURI(p.file);
-for (const p of SETTINGS.posters ?? []) {
+for (const p of POSTERS) {
   const img = new Image();
   img.onload = () => ready.add(p);
   img.src = posterUrl(p);
@@ -149,7 +150,7 @@ function posterNow(now) {
   const iso = [now.getFullYear(), now.getMonth() + 1, now.getDate()].map(n => String(n).padStart(2, '0')).join('-');
   const day = now.toLocaleDateString('en-GB', {weekday:'long'}), sec = secs(now), all = allJamaats(now);
   const times = SETTINGS.timesMinutes * 60, turn = times + SETTINGS.posterSeconds;
-  const list = (SETTINGS.posters ?? []).filter(p => ready.has(p) && (!p.day || p.day === day) && (!p.until || iso <= p.until));
+  const list = POSTERS.filter(p => ready.has(p) && (!p.day || p.day === day) && (!p.until || iso <= p.until));
   if (!list.length) return null;
   if (PREVIEW) {
     const next = all.find(j => j.at > sec), left = next ? next.at - sec - LEAD : 0;
