@@ -165,12 +165,12 @@ function posterNow(now) {
 }
 
 function drawPoster(now) {
-  const p = posterNow(now);
-  if (p && $('poster-img').getAttribute('src') !== posterUrl(p)) {
-    $('poster-img').src = posterUrl(p);
-    $('poster-img').animate([{opacity: 0}, {opacity: 1}], 1200);
+  const p = posterNow(now), next = p ?? posterNow(new Date(+now + 3000)); // ready 3 seconds early, for a smooth fade
+  if (next && $('poster-img').getAttribute('src') !== posterUrl(next)) {
+    $('poster-img').src = posterUrl(next);
+    $('poster-img').decode().catch(() => {});
   }
-  if (p) drawStrip($('poster'), now);
+  if (next) drawStrip($('poster'), now);
   $('poster').hidden = !p;
 }
 

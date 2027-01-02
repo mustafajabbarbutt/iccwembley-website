@@ -19,7 +19,7 @@ const SETTINGS = {
   // The full timetable shows for timesMinutes, then one poster for posterSeconds, then the timetable,
   // then the next poster, and so on. The courtyard TV takes the same turns, but never goes black and
   // never shows the adhkar.
-  timesMinutes: 2,
+  timesMinutes: 0.5, // half a minute, so 30 seconds
   posterSeconds: 20,
   posterStopMinutes: 5, // only the prayer times are shown for this long before each jamaat
 
